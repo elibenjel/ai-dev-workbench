@@ -6,3 +6,5 @@ generated/
 .DS_Store
 .env
 .env.*
+ai-dev-workbench.zip
+ai-dev-workbench-stable.zip
