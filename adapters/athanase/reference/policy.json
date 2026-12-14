@@ -1,0 +1,3230 @@
+{
+  "schemaVersion": 1,
+  "rules": {
+    "r0001": {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
+    },
+    "r0002": {
+      "action": "glob",
+      "resource": "*",
+      "effect": "allow"
+    },
+    "r0003": {
+      "action": "grep",
+      "resource": "*",
+      "effect": "allow"
+    },
+    "r0004": {
+      "action": "edit",
+      "resource": "*",
+      "effect": "allow"
+    },
+    "r0005": {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "deny"
+    },
+    "r0006": {
+      "action": "external_directory",
+      "resource": "/home/elibenjel/dev/athanase-resources",
+      "effect": "allow"
+    },
+    "r0007": {
+      "action": "external_directory",
+      "resource": "/home/elibenjel/dev/athanase-resources/*",
+      "effect": "allow"
+    },
+    "r0008": {
+      "action": "read",
+      "resource": "/home/elibenjel/dev/athanase-resources",
+      "effect": "allow"
+    },
+    "r0009": {
+      "action": "read",
+      "resource": "/home/elibenjel/dev/athanase-resources/*",
+      "effect": "allow"
+    },
+    "r0010": {
+      "action": "edit",
+      "resource": "/home/elibenjel/dev/athanase-resources",
+      "effect": "deny"
+    },
+    "r0011": {
+      "action": "edit",
+      "resource": "/home/elibenjel/dev/athanase-resources/*",
+      "effect": "deny"
+    },
+    "r0012": {
+      "action": "external_directory",
+      "resource": "/tmp/opencode",
+      "effect": "allow"
+    },
+    "r0013": {
+      "action": "external_directory",
+      "resource": "/tmp/opencode/*",
+      "effect": "allow"
+    },
+    "r0014": {
+      "action": "read",
+      "resource": "/tmp/opencode",
+      "effect": "allow"
+    },
+    "r0015": {
+      "action": "read",
+      "resource": "/tmp/opencode/*",
+      "effect": "allow"
+    },
+    "r0016": {
+      "action": "edit",
+      "resource": "/tmp/opencode",
+      "effect": "deny"
+    },
+    "r0017": {
+      "action": "edit",
+      "resource": "/tmp/opencode/*",
+      "effect": "deny"
+    },
+    "r0018": {
+      "action": "edit",
+      "resource": ".opencode/work",
+      "effect": "deny"
+    },
+    "r0019": {
+      "action": "edit",
+      "resource": ".opencode/work/*",
+      "effect": "deny"
+    },
+    "r0020": {
+      "action": "external_directory",
+      "resource": "~/.local/share/opencode/tool-output",
+      "effect": "allow"
+    },
+    "r0021": {
+      "action": "read",
+      "resource": "~/.local/share/opencode/tool-output",
+      "effect": "allow"
+    },
+    "r0022": {
+      "action": "edit",
+      "resource": "~/.local/share/opencode/tool-output",
+      "effect": "deny"
+    },
+    "r0023": {
+      "action": "external_directory",
+      "resource": "~/.local/share/opencode/tool-output/*",
+      "effect": "allow"
+    },
+    "r0024": {
+      "action": "read",
+      "resource": "~/.local/share/opencode/tool-output/*",
+      "effect": "allow"
+    },
+    "r0025": {
+      "action": "edit",
+      "resource": "~/.local/share/opencode/tool-output/*",
+      "effect": "deny"
+    },
+    "r0026": {
+      "action": "external_directory",
+      "resource": "/home/elibenjel/.local/share/opencode/shell",
+      "effect": "allow"
+    },
+    "r0027": {
+      "action": "read",
+      "resource": "/home/elibenjel/.local/share/opencode/shell",
+      "effect": "allow"
+    },
+    "r0028": {
+      "action": "edit",
+      "resource": "/home/elibenjel/.local/share/opencode/shell",
+      "effect": "deny"
+    },
+    "r0029": {
+      "action": "external_directory",
+      "resource": "/home/elibenjel/.local/share/opencode/shell/*",
+      "effect": "allow"
+    },
+    "r0030": {
+      "action": "read",
+      "resource": "/home/elibenjel/.local/share/opencode/shell/*",
+      "effect": "allow"
+    },
+    "r0031": {
+      "action": "edit",
+      "resource": "/home/elibenjel/.local/share/opencode/shell/*",
+      "effect": "deny"
+    },
+    "r0032": {
+      "action": "skill",
+      "resource": "*",
+      "effect": "allow"
+    },
+    "r0033": {
+      "action": "subagent",
+      "resource": "*",
+      "effect": "ask"
+    },
+    "r0034": {
+      "action": "question",
+      "resource": "*",
+      "effect": "allow"
+    },
+    "r0035": {
+      "action": "figma_*",
+      "resource": "*",
+      "effect": "deny"
+    },
+    "r0036": {
+      "action": "notion_*",
+      "resource": "*",
+      "effect": "deny"
+    },
+    "r0037": {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    "r0038": {
+      "action": "shell",
+      "resource": "node scripts/format-agent-files.mjs *",
+      "effect": "deny"
+    },
+    "r0039": {
+      "action": "edit",
+      "resource": "scripts/format-agent-files.mjs",
+      "effect": "deny"
+    },
+    "r0040": {
+      "action": "edit",
+      "resource": "**/scripts/format-agent-files.mjs",
+      "effect": "deny"
+    },
+    "r0041": {
+      "action": "edit",
+      "resource": "scripts/format-agent-files.test.mjs",
+      "effect": "deny"
+    },
+    "r0042": {
+      "action": "edit",
+      "resource": "**/scripts/format-agent-files.test.mjs",
+      "effect": "deny"
+    },
+    "r0043": {
+      "action": "shell",
+      "resource": "git status",
+      "effect": "allow"
+    },
+    "r0044": {
+      "action": "shell",
+      "resource": "git status *",
+      "effect": "allow"
+    },
+    "r0045": {
+      "action": "shell",
+      "resource": "git diff",
+      "effect": "allow"
+    },
+    "r0046": {
+      "action": "shell",
+      "resource": "git diff *",
+      "effect": "allow"
+    },
+    "r0047": {
+      "action": "shell",
+      "resource": "stat *",
+      "effect": "allow"
+    },
+    "r0048": {
+      "action": "shell",
+      "resource": "git diff --check",
+      "effect": "allow"
+    },
+    "r0049": {
+      "action": "shell",
+      "resource": "git diff --cached",
+      "effect": "allow"
+    },
+    "r0050": {
+      "action": "shell",
+      "resource": "git diff --cached *",
+      "effect": "allow"
+    },
+    "r0051": {
+      "action": "shell",
+      "resource": "git log --oneline",
+      "effect": "allow"
+    },
+    "r0052": {
+      "action": "shell",
+      "resource": "git log --oneline *",
+      "effect": "allow"
+    },
+    "r0053": {
+      "action": "shell",
+      "resource": "git rev-parse *",
+      "effect": "allow"
+    },
+    "r0054": {
+      "action": "shell",
+      "resource": "git branch *",
+      "effect": "deny"
+    },
+    "r0055": {
+      "action": "shell",
+      "resource": "git branch --show-current",
+      "effect": "allow"
+    },
+    "r0056": {
+      "action": "shell",
+      "resource": "sha256sum apps/api/test/*",
+      "effect": "allow"
+    },
+    "r0057": {
+      "action": "shell",
+      "resource": "sha256sum apps/api/src/*",
+      "effect": "allow"
+    },
+    "r0058": {
+      "action": "shell",
+      "resource": "sha256sum apps/api/prisma/*",
+      "effect": "allow"
+    },
+    "r0059": {
+      "action": "shell",
+      "resource": "sha256sum apps/web/src/*",
+      "effect": "allow"
+    },
+    "r0060": {
+      "action": "shell",
+      "resource": "sha256sum scripts/*",
+      "effect": "allow"
+    },
+    "r0061": {
+      "action": "shell",
+      "resource": "sha256sum docs/*",
+      "effect": "allow"
+    },
+    "r0062": {
+      "action": "shell",
+      "resource": "sha256sum .opencode/agents/*",
+      "effect": "allow"
+    },
+    "r0063": {
+      "action": "shell",
+      "resource": "git diff *--output*",
+      "effect": "deny"
+    },
+    "r0064": {
+      "action": "shell",
+      "resource": "git diff *--no-index*",
+      "effect": "deny"
+    },
+    "r0065": {
+      "action": "shell",
+      "resource": "git diff *--ext-diff*",
+      "effect": "deny"
+    },
+    "r0066": {
+      "action": "shell",
+      "resource": "git diff *--textconv*",
+      "effect": "deny"
+    },
+    "r0067": {
+      "action": "shell",
+      "resource": "pnpm lint",
+      "effect": "allow"
+    },
+    "r0068": {
+      "action": "shell",
+      "resource": "pnpm format",
+      "effect": "allow"
+    },
+    "r0069": {
+      "action": "shell",
+      "resource": "pnpm typecheck",
+      "effect": "allow"
+    },
+    "r0070": {
+      "action": "shell",
+      "resource": "pnpm test",
+      "effect": "allow"
+    },
+    "r0071": {
+      "action": "shell",
+      "resource": "pnpm check",
+      "effect": "allow"
+    },
+    "r0072": {
+      "action": "shell",
+      "resource": "pnpm build",
+      "effect": "allow"
+    },
+    "r0073": {
+      "action": "shell",
+      "resource": "pnpm --filter * lint",
+      "effect": "allow"
+    },
+    "r0074": {
+      "action": "shell",
+      "resource": "pnpm --filter * format",
+      "effect": "allow"
+    },
+    "r0075": {
+      "action": "shell",
+      "resource": "pnpm --filter * typecheck",
+      "effect": "allow"
+    },
+    "r0076": {
+      "action": "shell",
+      "resource": "pnpm --filter * test",
+      "effect": "allow"
+    },
+    "r0077": {
+      "action": "shell",
+      "resource": "pnpm --filter * check",
+      "effect": "allow"
+    },
+    "r0078": {
+      "action": "shell",
+      "resource": "pnpm --filter * build",
+      "effect": "allow"
+    },
+    "r0079": {
+      "action": "shell",
+      "resource": "git add",
+      "effect": "deny"
+    },
+    "r0080": {
+      "action": "shell",
+      "resource": "git add *",
+      "effect": "deny"
+    },
+    "r0081": {
+      "action": "shell",
+      "resource": "git commit",
+      "effect": "deny"
+    },
+    "r0082": {
+      "action": "shell",
+      "resource": "git commit *",
+      "effect": "deny"
+    },
+    "r0083": {
+      "action": "shell",
+      "resource": "git push",
+      "effect": "deny"
+    },
+    "r0084": {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "deny"
+    },
+    "r0085": {
+      "action": "shell",
+      "resource": "git tag",
+      "effect": "deny"
+    },
+    "r0086": {
+      "action": "shell",
+      "resource": "git tag *",
+      "effect": "deny"
+    },
+    "r0087": {
+      "action": "shell",
+      "resource": "git reset",
+      "effect": "deny"
+    },
+    "r0088": {
+      "action": "shell",
+      "resource": "git reset *",
+      "effect": "deny"
+    },
+    "r0089": {
+      "action": "shell",
+      "resource": "git clean",
+      "effect": "deny"
+    },
+    "r0090": {
+      "action": "shell",
+      "resource": "git clean *",
+      "effect": "deny"
+    },
+    "r0091": {
+      "action": "shell",
+      "resource": "git checkout",
+      "effect": "deny"
+    },
+    "r0092": {
+      "action": "shell",
+      "resource": "git checkout *",
+      "effect": "deny"
+    },
+    "r0093": {
+      "action": "shell",
+      "resource": "git switch",
+      "effect": "deny"
+    },
+    "r0094": {
+      "action": "shell",
+      "resource": "git switch *",
+      "effect": "deny"
+    },
+    "r0095": {
+      "action": "shell",
+      "resource": "git restore",
+      "effect": "deny"
+    },
+    "r0096": {
+      "action": "shell",
+      "resource": "git restore *",
+      "effect": "deny"
+    },
+    "r0097": {
+      "action": "shell",
+      "resource": "ssh *",
+      "effect": "deny"
+    },
+    "r0098": {
+      "action": "shell",
+      "resource": "scp *",
+      "effect": "deny"
+    },
+    "r0099": {
+      "action": "shell",
+      "resource": "sftp *",
+      "effect": "deny"
+    },
+    "r0100": {
+      "action": "shell",
+      "resource": "rsync *",
+      "effect": "deny"
+    },
+    "r0101": {
+      "action": "shell",
+      "resource": "env",
+      "effect": "deny"
+    },
+    "r0102": {
+      "action": "shell",
+      "resource": "env *",
+      "effect": "deny"
+    },
+    "r0103": {
+      "action": "shell",
+      "resource": "printenv",
+      "effect": "deny"
+    },
+    "r0104": {
+      "action": "shell",
+      "resource": "printenv *",
+      "effect": "deny"
+    },
+    "r0105": {
+      "action": "shell",
+      "resource": "*prisma migrate dev*",
+      "effect": "deny"
+    },
+    "r0106": {
+      "action": "shell",
+      "resource": "*prisma migrate reset*",
+      "effect": "deny"
+    },
+    "r0107": {
+      "action": "shell",
+      "resource": "*db:test:reset*",
+      "effect": "deny"
+    },
+    "r0108": {
+      "action": "shell",
+      "resource": "*db-test-local.sh --reset*",
+      "effect": "deny"
+    },
+    "r0109": {
+      "action": "shell",
+      "resource": "*prisma migrate deploy*",
+      "effect": "deny"
+    },
+    "r0110": {
+      "action": "shell",
+      "resource": "*prisma db push*",
+      "effect": "deny"
+    },
+    "r0111": {
+      "action": "shell",
+      "resource": "*scripts/deploy.*",
+      "effect": "deny"
+    },
+    "r0112": {
+      "action": "shell",
+      "resource": "*scripts/deploy-*",
+      "effect": "deny"
+    },
+    "r0113": {
+      "action": "shell",
+      "resource": "*scripts/rollback.*",
+      "effect": "deny"
+    },
+    "r0114": {
+      "action": "shell",
+      "resource": "*scripts/rollback-*",
+      "effect": "deny"
+    },
+    "r0115": {
+      "action": "shell",
+      "resource": "*scripts/bootstrap.*",
+      "effect": "deny"
+    },
+    "r0116": {
+      "action": "shell",
+      "resource": "*scripts/bootstrap-*",
+      "effect": "deny"
+    },
+    "r0117": {
+      "action": "read",
+      "resource": ".env",
+      "effect": "deny"
+    },
+    "r0118": {
+      "action": "read",
+      "resource": "**/.env",
+      "effect": "deny"
+    },
+    "r0119": {
+      "action": "read",
+      "resource": ".env.*",
+      "effect": "deny"
+    },
+    "r0120": {
+      "action": "read",
+      "resource": "**/.env.*",
+      "effect": "deny"
+    },
+    "r0121": {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    "r0122": {
+      "action": "read",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    "r0123": {
+      "action": "read",
+      "resource": "*.local",
+      "effect": "deny"
+    },
+    "r0124": {
+      "action": "read",
+      "resource": "**/*.local",
+      "effect": "deny"
+    },
+    "r0125": {
+      "action": "read",
+      "resource": ".secrets/*",
+      "effect": "deny"
+    },
+    "r0126": {
+      "action": "read",
+      "resource": "**/.secrets/*",
+      "effect": "deny"
+    },
+    "r0127": {
+      "action": "read",
+      "resource": ".secret/*",
+      "effect": "deny"
+    },
+    "r0128": {
+      "action": "read",
+      "resource": "**/.secret/*",
+      "effect": "deny"
+    },
+    "r0129": {
+      "action": "read",
+      "resource": "credentials.json",
+      "effect": "deny"
+    },
+    "r0130": {
+      "action": "read",
+      "resource": "**/credentials.json",
+      "effect": "deny"
+    },
+    "r0131": {
+      "action": "read",
+      "resource": "*.pem",
+      "effect": "deny"
+    },
+    "r0132": {
+      "action": "read",
+      "resource": "**/*.pem",
+      "effect": "deny"
+    },
+    "r0133": {
+      "action": "read",
+      "resource": "*.key",
+      "effect": "deny"
+    },
+    "r0134": {
+      "action": "read",
+      "resource": "**/*.key",
+      "effect": "deny"
+    },
+    "r0135": {
+      "action": "edit",
+      "resource": ".env",
+      "effect": "deny"
+    },
+    "r0136": {
+      "action": "edit",
+      "resource": "**/.env",
+      "effect": "deny"
+    },
+    "r0137": {
+      "action": "edit",
+      "resource": ".env.*",
+      "effect": "deny"
+    },
+    "r0138": {
+      "action": "edit",
+      "resource": "**/.env.*",
+      "effect": "deny"
+    },
+    "r0139": {
+      "action": "edit",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    "r0140": {
+      "action": "edit",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    "r0141": {
+      "action": "edit",
+      "resource": "*.local",
+      "effect": "deny"
+    },
+    "r0142": {
+      "action": "edit",
+      "resource": "**/*.local",
+      "effect": "deny"
+    },
+    "r0143": {
+      "action": "edit",
+      "resource": ".secrets/*",
+      "effect": "deny"
+    },
+    "r0144": {
+      "action": "edit",
+      "resource": "**/.secrets/*",
+      "effect": "deny"
+    },
+    "r0145": {
+      "action": "edit",
+      "resource": ".secret/*",
+      "effect": "deny"
+    },
+    "r0146": {
+      "action": "edit",
+      "resource": "**/.secret/*",
+      "effect": "deny"
+    },
+    "r0147": {
+      "action": "edit",
+      "resource": "credentials.json",
+      "effect": "deny"
+    },
+    "r0148": {
+      "action": "edit",
+      "resource": "**/credentials.json",
+      "effect": "deny"
+    },
+    "r0149": {
+      "action": "edit",
+      "resource": "*.pem",
+      "effect": "deny"
+    },
+    "r0150": {
+      "action": "edit",
+      "resource": "**/*.pem",
+      "effect": "deny"
+    },
+    "r0151": {
+      "action": "edit",
+      "resource": "*.key",
+      "effect": "deny"
+    },
+    "r0152": {
+      "action": "edit",
+      "resource": "**/*.key",
+      "effect": "deny"
+    },
+    "r0153": {
+      "action": "read",
+      "resource": "private/**",
+      "effect": "deny"
+    },
+    "r0154": {
+      "action": "edit",
+      "resource": "private/**",
+      "effect": "deny"
+    },
+    "r0155": {
+      "action": "read",
+      "resource": "private-notes/**",
+      "effect": "deny"
+    },
+    "r0156": {
+      "action": "edit",
+      "resource": "private-notes/**",
+      "effect": "deny"
+    },
+    "r0157": {
+      "action": "edit",
+      "resource": "apps/web/src/generated/**",
+      "effect": "deny"
+    },
+    "r0158": {
+      "action": "edit",
+      "resource": "apps/api/openapi.json",
+      "effect": "deny"
+    },
+    "r0159": {
+      "action": "edit",
+      "resource": "AGENTS.md",
+      "effect": "deny"
+    },
+    "r0160": {
+      "action": "edit",
+      "resource": "**/AGENTS.md",
+      "effect": "deny"
+    },
+    "r0161": {
+      "action": "edit",
+      "resource": "opencode.jsonc",
+      "effect": "deny"
+    },
+    "r0162": {
+      "action": "edit",
+      "resource": ".opencode/agents/*",
+      "effect": "deny"
+    },
+    "r0163": {
+      "action": "edit",
+      "resource": ".opencode/skills",
+      "effect": "deny"
+    },
+    "r0164": {
+      "action": "edit",
+      "resource": ".opencode/skills/*",
+      "effect": "deny"
+    },
+    "r0165": {
+      "action": "edit",
+      "resource": "**/.opencode/skills/*",
+      "effect": "deny"
+    },
+    "r0166": {
+      "action": "edit",
+      "resource": "specs/*",
+      "effect": "deny"
+    },
+    "r0167": {
+      "action": "edit",
+      "resource": "docs/architecture/DECISIONS.md",
+      "effect": "deny"
+    },
+    "r0168": {
+      "action": "edit",
+      "resource": "docs/product/OPEN-QUESTIONS.md",
+      "effect": "deny"
+    },
+    "r0169": {
+      "action": "edit",
+      "resource": "docs/DOCUMENTATION.md",
+      "effect": "deny"
+    },
+    "r0170": {
+      "action": "edit",
+      "resource": "docs/roadmap/CURRENT_STATE.md",
+      "effect": "deny"
+    },
+    "r0171": {
+      "action": "edit",
+      "resource": "**/docs/roadmap/CURRENT_STATE.md",
+      "effect": "deny"
+    },
+    "r0172": {
+      "action": "edit",
+      "resource": "docs/roadmap/TECHNICAL_DEBT.md",
+      "effect": "deny"
+    },
+    "r0173": {
+      "action": "edit",
+      "resource": "**/docs/roadmap/TECHNICAL_DEBT.md",
+      "effect": "deny"
+    },
+    "r0174": {
+      "action": "shell",
+      "resource": "*terraform apply*",
+      "effect": "deny"
+    },
+    "r0175": {
+      "action": "shell",
+      "resource": "*terraform destroy*",
+      "effect": "deny"
+    },
+    "r0176": {
+      "action": "shell",
+      "resource": "*ops/deploy-remote.sh*",
+      "effect": "deny"
+    },
+    "r0177": {
+      "action": "shell",
+      "resource": "*infra/compose/app.yml*",
+      "effect": "deny"
+    },
+    "r0178": {
+      "action": "shell",
+      "resource": "bash -n ops/deploy-remote.sh",
+      "effect": "allow"
+    },
+    "r0179": {
+      "action": "shell",
+      "resource": "git diff -- ops/deploy-remote.sh",
+      "effect": "allow"
+    },
+    "r0180": {
+      "action": "shell",
+      "resource": "git diff -- infra/compose/app.yml",
+      "effect": "allow"
+    },
+    "r0181": {
+      "action": "shell",
+      "resource": "git diff -- apps/api/src/platform/document-generation/documents-worker.cli.ts apps/api/src/platform/document-generation/documents-worker.ts infra/docker/Dockerfile.api infra/compose/staging.yml scripts/documents-dev-docker.sh ops/deploy-remote.sh ops/document-worker-staging.sh ops/staging-db.sh ops/staging-preflight.sh package.json",
+      "effect": "allow"
+    },
+    "r0182": {
+      "action": "external_directory",
+      "resource": "$HOME/.config/*/secrets/*",
+      "effect": "deny"
+    },
+    "r0183": {
+      "action": "read",
+      "resource": "$HOME/.config/*/secrets/*",
+      "effect": "deny"
+    },
+    "r0184": {
+      "action": "edit",
+      "resource": "$HOME/.config/*/secrets/*",
+      "effect": "deny"
+    },
+    "r0185": {
+      "action": "external_directory",
+      "resource": "/etc/*/secrets/*",
+      "effect": "deny"
+    },
+    "r0186": {
+      "action": "read",
+      "resource": "/etc/*/secrets/*",
+      "effect": "deny"
+    },
+    "r0187": {
+      "action": "edit",
+      "resource": "/etc/*/secrets/*",
+      "effect": "deny"
+    },
+    "r0188": {
+      "action": "shell",
+      "resource": "*jest*.db-test*",
+      "effect": "deny"
+    },
+    "r0189": {
+      "action": "shell",
+      "resource": "*jest*test/pg/*",
+      "effect": "deny"
+    },
+    "r0190": {
+      "action": "shell",
+      "resource": "*jest*jest.db.config*",
+      "effect": "deny"
+    },
+    "r0191": {
+      "action": "shell",
+      "resource": "* test *.db-test*",
+      "effect": "deny"
+    },
+    "r0192": {
+      "action": "shell",
+      "resource": "* test *test/pg/*",
+      "effect": "deny"
+    },
+    "r0193": {
+      "action": "shell",
+      "resource": "* test *jest.db.config*",
+      "effect": "deny"
+    },
+    "r0194": {
+      "action": "shell",
+      "resource": "*test:db*",
+      "effect": "deny"
+    },
+    "r0195": {
+      "action": "shell",
+      "resource": "*node *scripts/test-pg*.mjs*",
+      "effect": "deny"
+    },
+    "r0196": {
+      "action": "shell",
+      "resource": "*sh *scripts/db-test-*.sh*",
+      "effect": "deny"
+    },
+    "r0197": {
+      "action": "shell",
+      "resource": "*sh *scripts/prisma-test-local.sh*",
+      "effect": "deny"
+    },
+    "r0198": {
+      "action": "shell",
+      "resource": "scripts/db-test-*.sh*",
+      "effect": "deny"
+    },
+    "r0199": {
+      "action": "shell",
+      "resource": "./scripts/db-test-*.sh*",
+      "effect": "deny"
+    },
+    "r0200": {
+      "action": "shell",
+      "resource": "scripts/prisma-test-local.sh*",
+      "effect": "deny"
+    },
+    "r0201": {
+      "action": "shell",
+      "resource": "./scripts/prisma-test-local.sh*",
+      "effect": "deny"
+    },
+    "r0202": {
+      "action": "shell",
+      "resource": "scripts/test-pg*.mjs*",
+      "effect": "deny"
+    },
+    "r0203": {
+      "action": "shell",
+      "resource": "./scripts/test-pg*.mjs*",
+      "effect": "deny"
+    },
+    "r0204": {
+      "action": "shell",
+      "resource": "pnpm test:pg *",
+      "effect": "deny"
+    },
+    "r0205": {
+      "action": "shell",
+      "resource": "pnpm test:pg:fresh *",
+      "effect": "deny"
+    },
+    "r0206": {
+      "action": "shell",
+      "resource": "*;*",
+      "effect": "deny"
+    },
+    "r0207": {
+      "action": "shell",
+      "resource": "*&*",
+      "effect": "deny"
+    },
+    "r0208": {
+      "action": "shell",
+      "resource": "*|*",
+      "effect": "deny"
+    },
+    "r0209": {
+      "action": "shell",
+      "resource": "*<*",
+      "effect": "deny"
+    },
+    "r0210": {
+      "action": "shell",
+      "resource": "*>*",
+      "effect": "deny"
+    },
+    "r0211": {
+      "action": "shell",
+      "resource": "*$(*",
+      "effect": "deny"
+    },
+    "r0212": {
+      "action": "shell",
+      "resource": "*${*",
+      "effect": "deny"
+    },
+    "r0213": {
+      "action": "shell",
+      "resource": "*`*",
+      "effect": "deny"
+    },
+    "r0214": {
+      "action": "shell",
+      "resource": "*\n*",
+      "effect": "deny"
+    },
+    "r0215": {
+      "action": "shell",
+      "resource": "*\r*",
+      "effect": "deny"
+    },
+    "r0216": {
+      "action": "shell",
+      "resource": "*athanase-resources*",
+      "effect": "deny"
+    },
+    "r0217": {
+      "action": "shell",
+      "resource": "pnpm test:pg:tooling",
+      "effect": "allow"
+    },
+    "r0218": {
+      "action": "subagent",
+      "resource": "*",
+      "effect": "deny"
+    },
+    "r0219": {
+      "action": "edit",
+      "resource": ".opencode/work/derived-*.json",
+      "effect": "allow"
+    },
+    "r0220": {
+      "action": "edit",
+      "resource": ".opencode/work/derived-*.md",
+      "effect": "allow"
+    },
+    "r0221": {
+      "action": "edit",
+      "resource": ".opencode/work/derived-*/*",
+      "effect": "deny"
+    },
+    "r0222": {
+      "action": "edit",
+      "resource": "/tmp/opencode/athanase-handoff-*.md",
+      "effect": "deny"
+    },
+    "r0223": {
+      "action": "edit",
+      "resource": "/tmp/opencode/athanase-contract-*.md",
+      "effect": "deny"
+    },
+    "r0224": {
+      "action": "glob",
+      "resource": "/tmp/opencode/*",
+      "effect": "allow"
+    },
+    "r0225": {
+      "action": "read",
+      "resource": "/tmp/opencode/*.env",
+      "effect": "deny"
+    },
+    "r0226": {
+      "action": "read",
+      "resource": "/tmp/opencode/*.env.*",
+      "effect": "deny"
+    },
+    "r0227": {
+      "action": "read",
+      "resource": "/tmp/opencode/*.local",
+      "effect": "deny"
+    },
+    "r0228": {
+      "action": "read",
+      "resource": "/tmp/opencode/*.pem",
+      "effect": "deny"
+    },
+    "r0229": {
+      "action": "read",
+      "resource": "/tmp/opencode/*.key",
+      "effect": "deny"
+    },
+    "r0230": {
+      "action": "read",
+      "resource": "/tmp/opencode/credentials.json",
+      "effect": "deny"
+    },
+    "r0231": {
+      "action": "read",
+      "resource": "/tmp/opencode/*/credentials.json",
+      "effect": "deny"
+    },
+    "r0232": {
+      "action": "read",
+      "resource": "/tmp/opencode/.secrets/*",
+      "effect": "deny"
+    },
+    "r0233": {
+      "action": "read",
+      "resource": "/tmp/opencode/*/.secrets/*",
+      "effect": "deny"
+    },
+    "r0234": {
+      "action": "read",
+      "resource": "/tmp/opencode/.secret/*",
+      "effect": "deny"
+    },
+    "r0235": {
+      "action": "read",
+      "resource": "/tmp/opencode/*/.secret/*",
+      "effect": "deny"
+    },
+    "r0236": {
+      "action": "shell",
+      "resource": "pnpm --filter * exec eslint *",
+      "effect": "allow"
+    },
+    "r0237": {
+      "action": "shell",
+      "resource": "pnpm --filter * exec prettier --check *",
+      "effect": "allow"
+    },
+    "r0238": {
+      "action": "shell",
+      "resource": "pnpm --filter * exec vitest run *",
+      "effect": "allow"
+    },
+    "r0239": {
+      "action": "shell",
+      "resource": "pnpm --filter * exec jest *",
+      "effect": "allow"
+    },
+    "r0240": {
+      "action": "shell",
+      "resource": "pnpm db:migrate:diff",
+      "effect": "allow"
+    },
+    "r0241": {
+      "action": "shell",
+      "resource": "pnpm test:pg --plan",
+      "effect": "allow"
+    },
+    "r0242": {
+      "action": "shell",
+      "resource": "pnpm test:pg --inspect",
+      "effect": "allow"
+    },
+    "r0243": {
+      "action": "shell",
+      "resource": "pnpm test:pg",
+      "effect": "allow"
+    },
+    "r0244": {
+      "action": "shell",
+      "resource": "pnpm test:pg:fresh",
+      "effect": "allow"
+    },
+    "r0245": {
+      "action": "shell",
+      "resource": "pnpm test:pg --from *",
+      "effect": "allow"
+    },
+    "r0246": {
+      "action": "shell",
+      "resource": "pnpm test:pg --skip *",
+      "effect": "allow"
+    },
+    "r0247": {
+      "action": "shell",
+      "resource": "pnpm test:pg --plan --from *",
+      "effect": "allow"
+    },
+    "r0248": {
+      "action": "shell",
+      "resource": "pnpm test:pg --plan --skip *",
+      "effect": "allow"
+    },
+    "r0249": {
+      "action": "shell",
+      "resource": "pnpm test:pg:fresh --from *",
+      "effect": "allow"
+    },
+    "r0250": {
+      "action": "shell",
+      "resource": "pnpm test:pg:fresh --skip *",
+      "effect": "allow"
+    },
+    "r0251": {
+      "action": "shell",
+      "resource": "pnpm test:pg --only *",
+      "effect": "allow"
+    },
+    "r0252": {
+      "action": "shell",
+      "resource": "pnpm test:pg --plan --only *",
+      "effect": "allow"
+    },
+    "r0253": {
+      "action": "shell",
+      "resource": "pnpm test:pg:fresh --only *",
+      "effect": "allow"
+    },
+    "r0254": {
+      "action": "shell",
+      "resource": "pnpm test:pg --long-suite *",
+      "effect": "allow"
+    },
+    "r0255": {
+      "action": "shell",
+      "resource": "pnpm test:pg --plan --long-suite *",
+      "effect": "allow"
+    },
+    "r0256": {
+      "action": "shell",
+      "resource": "pnpm test:pg:fresh --long-suite *",
+      "effect": "allow"
+    },
+    "r0257": {
+      "action": "figma_get_design_context",
+      "resource": "*",
+      "effect": "allow"
+    },
+    "r0258": {
+      "action": "figma_get_metadata",
+      "resource": "*",
+      "effect": "allow"
+    },
+    "r0259": {
+      "action": "figma_get_screenshot",
+      "resource": "*",
+      "effect": "allow"
+    },
+    "r0260": {
+      "action": "figma_get_variable_defs",
+      "resource": "*",
+      "effect": "allow"
+    },
+    "r0261": {
+      "action": "figma_get_code_connect_map",
+      "resource": "*",
+      "effect": "allow"
+    },
+    "r0262": {
+      "action": "figma_get_motion_context",
+      "resource": "*",
+      "effect": "allow"
+    },
+    "r0263": {
+      "action": "figma_get_figjam",
+      "resource": "*",
+      "effect": "allow"
+    },
+    "r0264": {
+      "action": "shell",
+      "resource": "*--fix*",
+      "effect": "ask"
+    },
+    "r0265": {
+      "action": "shell",
+      "resource": "*--write*",
+      "effect": "ask"
+    },
+    "r0266": {
+      "action": "shell",
+      "resource": "* -u*",
+      "effect": "ask"
+    },
+    "r0267": {
+      "action": "shell",
+      "resource": "*--updateSnapshot*",
+      "effect": "ask"
+    },
+    "r0268": {
+      "action": "edit",
+      "resource": "/tmp/opencode/derived-*.json",
+      "effect": "allow"
+    },
+    "r0269": {
+      "action": "edit",
+      "resource": "/tmp/opencode/derived-*.md",
+      "effect": "allow"
+    },
+    "r0270": {
+      "action": "edit",
+      "resource": "/tmp/opencode/derived-*/*",
+      "effect": "deny"
+    },
+    "r0271": {
+      "action": "shell",
+      "resource": "node scripts/format-agent-files.mjs implementer *",
+      "effect": "allow"
+    },
+    "r0272": {
+      "action": "*",
+      "resource": "*",
+      "effect": "deny"
+    },
+    "r0273": {
+      "action": "skill",
+      "resource": "project-resources",
+      "effect": "allow"
+    },
+    "r0274": {
+      "action": "skill",
+      "resource": "technical-diagnosis",
+      "effect": "allow"
+    },
+    "r0275": {
+      "action": "skill",
+      "resource": "test-design",
+      "effect": "allow"
+    },
+    "r0276": {
+      "action": "skill",
+      "resource": "performance-analysis",
+      "effect": "allow"
+    },
+    "r0277": {
+      "action": "skill",
+      "resource": "mission-resume",
+      "effect": "allow"
+    },
+    "r0278": {
+      "action": "execute",
+      "resource": "*",
+      "effect": "allow"
+    },
+    "r0279": {
+      "action": "shell",
+      "resource": "git rev-parse HEAD",
+      "effect": "allow"
+    },
+    "r0280": {
+      "action": "shell",
+      "resource": "git ls-files --others --exclude-standard",
+      "effect": "allow"
+    },
+    "r0281": {
+      "action": "shell",
+      "resource": "git log -6 --oneline",
+      "effect": "allow"
+    },
+    "r0282": {
+      "action": "shell",
+      "resource": "stat apps/*",
+      "effect": "allow"
+    },
+    "r0283": {
+      "action": "shell",
+      "resource": "stat scripts/*",
+      "effect": "allow"
+    },
+    "r0284": {
+      "action": "shell",
+      "resource": "stat docs/*",
+      "effect": "allow"
+    },
+    "r0285": {
+      "action": "shell",
+      "resource": "stat .opencode/*",
+      "effect": "allow"
+    },
+    "r0286": {
+      "action": "shell",
+      "resource": "stat /tmp/opencode/*",
+      "effect": "allow"
+    },
+    "r0287": {
+      "action": "shell",
+      "resource": "sha256sum .opencode/missions/*.md",
+      "effect": "allow"
+    },
+    "r0288": {
+      "action": "shell",
+      "resource": "sha256sum /tmp/opencode/*",
+      "effect": "allow"
+    },
+    "r0289": {
+      "action": "shell",
+      "resource": "*..*",
+      "effect": "deny"
+    },
+    "r0290": {
+      "action": "shell",
+      "resource": "*.env*",
+      "effect": "deny"
+    },
+    "r0291": {
+      "action": "shell",
+      "resource": "*.pem*",
+      "effect": "deny"
+    },
+    "r0292": {
+      "action": "shell",
+      "resource": "*.key*",
+      "effect": "deny"
+    },
+    "r0293": {
+      "action": "shell",
+      "resource": "*credentials.json*",
+      "effect": "deny"
+    },
+    "r0294": {
+      "action": "shell",
+      "resource": "*.secrets/*",
+      "effect": "deny"
+    },
+    "r0295": {
+      "action": "shell",
+      "resource": "*.secret/*",
+      "effect": "deny"
+    },
+    "r0296": {
+      "action": "shell",
+      "resource": "*private/*",
+      "effect": "deny"
+    },
+    "r0297": {
+      "action": "shell",
+      "resource": "*private-notes/*",
+      "effect": "deny"
+    },
+    "r0298": {
+      "action": "edit",
+      "resource": "*",
+      "effect": "deny"
+    },
+    "r0299": {
+      "action": "shell",
+      "resource": "git log --oneline -6",
+      "effect": "allow"
+    },
+    "r0300": {
+      "action": "shell",
+      "resource": "pnpm --filter @athanase/api test *",
+      "effect": "allow"
+    },
+    "r0301": {
+      "action": "shell",
+      "resource": "pnpm --filter @athanase/web test *",
+      "effect": "allow"
+    },
+    "r0302": {
+      "action": "shell",
+      "resource": "pnpm exec prettier --check *",
+      "effect": "allow"
+    },
+    "r0303": {
+      "action": "shell",
+      "resource": "pnpm --filter @athanase/api exec tsc --noEmit *",
+      "effect": "allow"
+    },
+    "r0304": {
+      "action": "shell",
+      "resource": "pnpm --filter @athanase/api exec tsc --noEmit",
+      "effect": "allow"
+    },
+    "r0305": {
+      "action": "shell",
+      "resource": "*--fix*",
+      "effect": "deny"
+    },
+    "r0306": {
+      "action": "shell",
+      "resource": "*--write*",
+      "effect": "deny"
+    },
+    "r0307": {
+      "action": "shell",
+      "resource": "* -u*",
+      "effect": "deny"
+    },
+    "r0308": {
+      "action": "shell",
+      "resource": "*--updateSnapshot*",
+      "effect": "deny"
+    },
+    "r0309": {
+      "action": "shell",
+      "resource": "*test:db:*",
+      "effect": "deny"
+    },
+    "r0310": {
+      "action": "shell",
+      "resource": "*psql *",
+      "effect": "deny"
+    },
+    "r0311": {
+      "action": "shell",
+      "resource": "docker *",
+      "effect": "deny"
+    },
+    "r0312": {
+      "action": "shell",
+      "resource": "docker-compose *",
+      "effect": "deny"
+    },
+    "r0313": {
+      "action": "edit",
+      "resource": "*.test.ts",
+      "effect": "deny"
+    },
+    "r0314": {
+      "action": "edit",
+      "resource": "*.test.tsx",
+      "effect": "deny"
+    },
+    "r0315": {
+      "action": "edit",
+      "resource": "*.spec.ts",
+      "effect": "deny"
+    },
+    "r0316": {
+      "action": "edit",
+      "resource": "*.spec.tsx",
+      "effect": "deny"
+    },
+    "r0317": {
+      "action": "edit",
+      "resource": "**/*.test.ts",
+      "effect": "deny"
+    },
+    "r0318": {
+      "action": "edit",
+      "resource": "**/*.test.tsx",
+      "effect": "deny"
+    },
+    "r0319": {
+      "action": "edit",
+      "resource": "**/*.spec.ts",
+      "effect": "deny"
+    },
+    "r0320": {
+      "action": "edit",
+      "resource": "**/*.spec.tsx",
+      "effect": "deny"
+    },
+    "r0321": {
+      "action": "edit",
+      "resource": "*.db-test.ts",
+      "effect": "deny"
+    },
+    "r0322": {
+      "action": "edit",
+      "resource": "**/*.db-test.ts",
+      "effect": "deny"
+    },
+    "r0323": {
+      "action": "edit",
+      "resource": "*.test.mjs",
+      "effect": "deny"
+    },
+    "r0324": {
+      "action": "edit",
+      "resource": "**/*.test.mjs",
+      "effect": "deny"
+    },
+    "r0325": {
+      "action": "edit",
+      "resource": "**/__tests__/**",
+      "effect": "deny"
+    },
+    "r0326": {
+      "action": "edit",
+      "resource": "**/test/**",
+      "effect": "deny"
+    },
+    "r0327": {
+      "action": "edit",
+      "resource": "**/tests/**",
+      "effect": "deny"
+    },
+    "r0328": {
+      "action": "shell",
+      "resource": "node scripts/format-agent-files.mjs tdd-implementer *",
+      "effect": "allow"
+    },
+    "r0329": {
+      "action": "read",
+      "resource": "AGENTS.md",
+      "effect": "allow"
+    },
+    "r0330": {
+      "action": "read",
+      "resource": "START_HERE.md",
+      "effect": "allow"
+    },
+    "r0331": {
+      "action": "read",
+      "resource": "README.md",
+      "effect": "allow"
+    },
+    "r0332": {
+      "action": "read",
+      "resource": "docs/*.md",
+      "effect": "allow"
+    },
+    "r0333": {
+      "action": "read",
+      "resource": "docs/**/*.md",
+      "effect": "allow"
+    },
+    "r0334": {
+      "action": "read",
+      "resource": "apps/api/*.md",
+      "effect": "allow"
+    },
+    "r0335": {
+      "action": "read",
+      "resource": "apps/api/**/*.md",
+      "effect": "allow"
+    },
+    "r0336": {
+      "action": "read",
+      "resource": "apps/web/*.md",
+      "effect": "allow"
+    },
+    "r0337": {
+      "action": "read",
+      "resource": "apps/web/**/*.md",
+      "effect": "allow"
+    },
+    "r0338": {
+      "action": "read",
+      "resource": "ops/*.md",
+      "effect": "allow"
+    },
+    "r0339": {
+      "action": "read",
+      "resource": "ops/**/*.md",
+      "effect": "allow"
+    },
+    "r0340": {
+      "action": "read",
+      "resource": "infra/*.md",
+      "effect": "allow"
+    },
+    "r0341": {
+      "action": "read",
+      "resource": "infra/**/*.md",
+      "effect": "allow"
+    },
+    "r0342": {
+      "action": "read",
+      "resource": "opencode.jsonc",
+      "effect": "allow"
+    },
+    "r0343": {
+      "action": "read",
+      "resource": "package.json",
+      "effect": "allow"
+    },
+    "r0344": {
+      "action": "read",
+      "resource": ".opencode/agents/*.md",
+      "effect": "allow"
+    },
+    "r0345": {
+      "action": "glob",
+      "resource": ".opencode/agents/*.md",
+      "effect": "allow"
+    },
+    "r0346": {
+      "action": "read",
+      "resource": "specs/*.md",
+      "effect": "allow"
+    },
+    "r0347": {
+      "action": "read",
+      "resource": "specs/**/*.md",
+      "effect": "allow"
+    },
+    "r0348": {
+      "action": "read",
+      "resource": ".opencode/missions",
+      "effect": "allow"
+    },
+    "r0349": {
+      "action": "glob",
+      "resource": ".opencode/missions",
+      "effect": "allow"
+    },
+    "r0350": {
+      "action": "read",
+      "resource": ".opencode/missions/*.md",
+      "effect": "allow"
+    },
+    "r0351": {
+      "action": "glob",
+      "resource": ".opencode/missions/*.md",
+      "effect": "allow"
+    },
+    "r0352": {
+      "action": "read",
+      "resource": ".opencode/work",
+      "effect": "allow"
+    },
+    "r0353": {
+      "action": "read",
+      "resource": ".opencode/work/*",
+      "effect": "allow"
+    },
+    "r0354": {
+      "action": "glob",
+      "resource": ".opencode/work/*",
+      "effect": "allow"
+    },
+    "r0355": {
+      "action": "read",
+      "resource": "**/private/*",
+      "effect": "deny"
+    },
+    "r0356": {
+      "action": "read",
+      "resource": "**/private-notes/*",
+      "effect": "deny"
+    },
+    "r0357": {
+      "action": "read",
+      "resource": "secrets/*",
+      "effect": "deny"
+    },
+    "r0358": {
+      "action": "read",
+      "resource": "**/secrets/*",
+      "effect": "deny"
+    },
+    "r0359": {
+      "action": "read",
+      "resource": "**/.secrets/**",
+      "effect": "deny"
+    },
+    "r0360": {
+      "action": "read",
+      "resource": "**/.secret/**",
+      "effect": "deny"
+    },
+    "r0361": {
+      "action": "read",
+      "resource": "**/private/**",
+      "effect": "deny"
+    },
+    "r0362": {
+      "action": "read",
+      "resource": "**/private-notes/**",
+      "effect": "deny"
+    },
+    "r0363": {
+      "action": "read",
+      "resource": "**/secrets/**",
+      "effect": "deny"
+    },
+    "r0364": {
+      "action": "read",
+      "resource": "**/*.env",
+      "effect": "deny"
+    },
+    "r0365": {
+      "action": "read",
+      "resource": "**/*.env.*",
+      "effect": "deny"
+    },
+    "r0366": {
+      "action": "edit",
+      "resource": ".opencode/work/athanase-handoff-*.md",
+      "effect": "allow"
+    },
+    "r0367": {
+      "action": "edit",
+      "resource": ".opencode/work/athanase-handoff-*/*",
+      "effect": "deny"
+    },
+    "r0368": {
+      "action": "subagent",
+      "resource": "test-contract-designer",
+      "effect": "allow"
+    },
+    "r0369": {
+      "action": "subagent",
+      "resource": "test-writer",
+      "effect": "allow"
+    },
+    "r0370": {
+      "action": "subagent",
+      "resource": "tdd-implementer",
+      "effect": "allow"
+    },
+    "r0371": {
+      "action": "subagent",
+      "resource": "investigator",
+      "effect": "allow"
+    },
+    "r0372": {
+      "action": "subagent",
+      "resource": "reviewer",
+      "effect": "allow"
+    },
+    "r0373": {
+      "action": "edit",
+      "resource": ".opencode/work/athanase-contract-*.md",
+      "effect": "allow"
+    },
+    "r0374": {
+      "action": "edit",
+      "resource": ".opencode/work/athanase-contract-*/*",
+      "effect": "deny"
+    },
+    "r0375": {
+      "action": "shell",
+      "resource": "*",
+      "effect": "deny"
+    },
+    "r0376": {
+      "action": "shell",
+      "resource": "git status --short --untracked-files=all",
+      "effect": "allow"
+    },
+    "r0377": {
+      "action": "shell",
+      "resource": "git status --short",
+      "effect": "allow"
+    },
+    "r0378": {
+      "action": "shell",
+      "resource": "git diff --name-only",
+      "effect": "allow"
+    },
+    "r0379": {
+      "action": "shell",
+      "resource": "git diff --cached --name-only",
+      "effect": "allow"
+    },
+    "r0380": {
+      "action": "shell",
+      "resource": "git diff --stat",
+      "effect": "allow"
+    },
+    "r0381": {
+      "action": "shell",
+      "resource": "git diff --cached --stat",
+      "effect": "allow"
+    },
+    "r0382": {
+      "action": "shell",
+      "resource": "git diff -- apps/api/src",
+      "effect": "allow"
+    },
+    "r0383": {
+      "action": "shell",
+      "resource": "git diff --cached -- apps/api/src",
+      "effect": "allow"
+    },
+    "r0384": {
+      "action": "shell",
+      "resource": "git diff -- apps/api/test",
+      "effect": "allow"
+    },
+    "r0385": {
+      "action": "shell",
+      "resource": "git diff --cached -- apps/api/test",
+      "effect": "allow"
+    },
+    "r0386": {
+      "action": "shell",
+      "resource": "git diff -- apps/web/src",
+      "effect": "allow"
+    },
+    "r0387": {
+      "action": "shell",
+      "resource": "git diff --cached -- apps/web/src",
+      "effect": "allow"
+    },
+    "r0388": {
+      "action": "shell",
+      "resource": "git diff -- apps/api/prisma",
+      "effect": "allow"
+    },
+    "r0389": {
+      "action": "shell",
+      "resource": "git diff --cached -- apps/api/prisma",
+      "effect": "allow"
+    },
+    "r0390": {
+      "action": "edit",
+      "resource": "*.test.ts",
+      "effect": "allow"
+    },
+    "r0391": {
+      "action": "edit",
+      "resource": "*.test.tsx",
+      "effect": "allow"
+    },
+    "r0392": {
+      "action": "edit",
+      "resource": "*.spec.ts",
+      "effect": "allow"
+    },
+    "r0393": {
+      "action": "edit",
+      "resource": "*.spec.tsx",
+      "effect": "allow"
+    },
+    "r0394": {
+      "action": "edit",
+      "resource": "**/*.test.ts",
+      "effect": "allow"
+    },
+    "r0395": {
+      "action": "edit",
+      "resource": "**/*.test.tsx",
+      "effect": "allow"
+    },
+    "r0396": {
+      "action": "edit",
+      "resource": "**/*.spec.ts",
+      "effect": "allow"
+    },
+    "r0397": {
+      "action": "edit",
+      "resource": "**/*.spec.tsx",
+      "effect": "allow"
+    },
+    "r0398": {
+      "action": "edit",
+      "resource": "*.db-test.ts",
+      "effect": "allow"
+    },
+    "r0399": {
+      "action": "edit",
+      "resource": "**/*.db-test.ts",
+      "effect": "allow"
+    },
+    "r0400": {
+      "action": "edit",
+      "resource": "*.test.mjs",
+      "effect": "allow"
+    },
+    "r0401": {
+      "action": "edit",
+      "resource": "**/*.test.mjs",
+      "effect": "allow"
+    },
+    "r0402": {
+      "action": "edit",
+      "resource": "apps/api/test/*.fixture.ts",
+      "effect": "allow"
+    },
+    "r0403": {
+      "action": "edit",
+      "resource": "apps/api/test/*.fixture.tsx",
+      "effect": "allow"
+    },
+    "r0404": {
+      "action": "edit",
+      "resource": "apps/api/test/pg/*.fixture.ts",
+      "effect": "deny"
+    },
+    "r0405": {
+      "action": "edit",
+      "resource": "apps/api/test/pg/*.fixture.tsx",
+      "effect": "deny"
+    },
+    "r0406": {
+      "action": "edit",
+      "resource": "**/apps/api/test/pg/*.fixture.ts",
+      "effect": "deny"
+    },
+    "r0407": {
+      "action": "edit",
+      "resource": "**/apps/api/test/pg/*.fixture.tsx",
+      "effect": "deny"
+    },
+    "r0408": {
+      "action": "edit",
+      "resource": "**/.env*",
+      "effect": "deny"
+    },
+    "r0409": {
+      "action": "edit",
+      "resource": ".env.*.local",
+      "effect": "deny"
+    },
+    "r0410": {
+      "action": "edit",
+      "resource": "**/.env.*.local",
+      "effect": "deny"
+    },
+    "r0411": {
+      "action": "shell",
+      "resource": "pnpm --filter @athanase/web test",
+      "effect": "allow"
+    },
+    "r0412": {
+      "action": "shell",
+      "resource": "pnpm --filter @athanase/api test",
+      "effect": "allow"
+    },
+    "r0413": {
+      "action": "shell",
+      "resource": "pnpm --filter @athanase/api typecheck",
+      "effect": "allow"
+    },
+    "r0414": {
+      "action": "shell",
+      "resource": "pnpm --filter @athanase/web typecheck",
+      "effect": "allow"
+    },
+    "r0415": {
+      "action": "shell",
+      "resource": "pnpm --filter @athanase/api exec tsc --noEmit -p test/pg/tsconfig.db.json",
+      "effect": "allow"
+    },
+    "r0416": {
+      "action": "shell",
+      "resource": "stat apps/api/test/*",
+      "effect": "allow"
+    },
+    "r0417": {
+      "action": "shell",
+      "resource": "stat apps/web/src/*",
+      "effect": "allow"
+    },
+    "r0418": {
+      "action": "shell",
+      "resource": "stat /tmp/opencode/athanase-handoff-*.md",
+      "effect": "allow"
+    },
+    "r0419": {
+      "action": "shell",
+      "resource": "git status --short --branch --untracked-files=all",
+      "effect": "allow"
+    },
+    "r0420": {
+      "action": "shell",
+      "resource": "git diff --stat *",
+      "effect": "allow"
+    },
+    "r0421": {
+      "action": "shell",
+      "resource": "git diff -- apps/api/test/*",
+      "effect": "allow"
+    },
+    "r0422": {
+      "action": "shell",
+      "resource": "git diff --cached -- apps/api/test/*",
+      "effect": "allow"
+    },
+    "r0423": {
+      "action": "shell",
+      "resource": "git diff -- apps/web/src/*",
+      "effect": "allow"
+    },
+    "r0424": {
+      "action": "shell",
+      "resource": "git diff --cached -- apps/web/src/*",
+      "effect": "allow"
+    },
+    "r0425": {
+      "action": "shell",
+      "resource": "*prisma migrate *",
+      "effect": "deny"
+    },
+    "r0426": {
+      "action": "shell",
+      "resource": "node scripts/format-agent-files.mjs test-writer *",
+      "effect": "allow"
+    },
+    "r0427": {
+      "action": "edit",
+      "resource": "**/private/**",
+      "effect": "deny"
+    },
+    "r0428": {
+      "action": "edit",
+      "resource": "**/private-notes/**",
+      "effect": "deny"
+    },
+    "r0429": {
+      "action": "edit",
+      "resource": "**/apps/web/src/generated/**",
+      "effect": "deny"
+    },
+    "r0430": {
+      "action": "edit",
+      "resource": "apps/api/test/pg/*",
+      "effect": "deny"
+    },
+    "r0431": {
+      "action": "edit",
+      "resource": "**/apps/api/test/pg/*",
+      "effect": "deny"
+    },
+    "r0432": {
+      "action": "shell",
+      "resource": "node scripts/format-agent-files.mjs *apps/api/test/pg/*",
+      "effect": "deny"
+    },
+    "r0433": {
+      "action": "read",
+      "resource": "/home/elibenjel/.local/share/opencode/shell/*/sh_*.out",
+      "effect": "allow"
+    },
+    "r0434": {
+      "action": "subagent",
+      "resource": "implementer",
+      "effect": "allow"
+    }
+  },
+  "global": [
+    "r0001",
+    "r0002",
+    "r0003",
+    "r0004",
+    "r0005",
+    "r0006",
+    "r0007",
+    "r0008",
+    "r0009",
+    "r0010",
+    "r0011",
+    "r0012",
+    "r0013",
+    "r0014",
+    "r0015",
+    "r0016",
+    "r0017",
+    "r0018",
+    "r0019",
+    "r0020",
+    "r0021",
+    "r0022",
+    "r0023",
+    "r0024",
+    "r0025",
+    "r0026",
+    "r0027",
+    "r0028",
+    "r0029",
+    "r0030",
+    "r0031",
+    "r0032",
+    "r0033",
+    "r0034",
+    "r0035",
+    "r0036",
+    "r0037",
+    "r0038",
+    "r0039",
+    "r0040",
+    "r0041",
+    "r0042",
+    "r0043",
+    "r0044",
+    "r0045",
+    "r0046",
+    "r0047",
+    "r0048",
+    "r0049",
+    "r0050",
+    "r0051",
+    "r0052",
+    "r0053",
+    "r0054",
+    "r0055",
+    "r0056",
+    "r0057",
+    "r0058",
+    "r0059",
+    "r0060",
+    "r0061",
+    "r0062",
+    "r0063",
+    "r0064",
+    "r0065",
+    "r0066",
+    "r0067",
+    "r0068",
+    "r0069",
+    "r0070",
+    "r0071",
+    "r0072",
+    "r0073",
+    "r0074",
+    "r0075",
+    "r0076",
+    "r0077",
+    "r0078",
+    "r0079",
+    "r0080",
+    "r0081",
+    "r0082",
+    "r0083",
+    "r0084",
+    "r0085",
+    "r0086",
+    "r0087",
+    "r0088",
+    "r0089",
+    "r0090",
+    "r0091",
+    "r0092",
+    "r0093",
+    "r0094",
+    "r0095",
+    "r0096",
+    "r0097",
+    "r0098",
+    "r0099",
+    "r0100",
+    "r0101",
+    "r0102",
+    "r0103",
+    "r0104",
+    "r0105",
+    "r0106",
+    "r0107",
+    "r0108",
+    "r0109",
+    "r0110",
+    "r0111",
+    "r0112",
+    "r0113",
+    "r0114",
+    "r0115",
+    "r0116",
+    "r0117",
+    "r0118",
+    "r0119",
+    "r0120",
+    "r0121",
+    "r0122",
+    "r0123",
+    "r0124",
+    "r0125",
+    "r0126",
+    "r0127",
+    "r0128",
+    "r0129",
+    "r0130",
+    "r0131",
+    "r0132",
+    "r0133",
+    "r0134",
+    "r0135",
+    "r0136",
+    "r0137",
+    "r0138",
+    "r0139",
+    "r0140",
+    "r0141",
+    "r0142",
+    "r0143",
+    "r0144",
+    "r0145",
+    "r0146",
+    "r0147",
+    "r0148",
+    "r0149",
+    "r0150",
+    "r0151",
+    "r0152",
+    "r0153",
+    "r0154",
+    "r0155",
+    "r0156",
+    "r0157",
+    "r0158",
+    "r0159",
+    "r0160",
+    "r0161",
+    "r0162",
+    "r0163",
+    "r0164",
+    "r0165",
+    "r0166",
+    "r0167",
+    "r0168",
+    "r0169",
+    "r0170",
+    "r0171",
+    "r0172",
+    "r0173",
+    "r0174",
+    "r0175",
+    "r0176",
+    "r0177",
+    "r0178",
+    "r0179",
+    "r0180",
+    "r0181",
+    "r0182",
+    "r0183",
+    "r0184",
+    "r0185",
+    "r0186",
+    "r0187",
+    "r0188",
+    "r0189",
+    "r0190",
+    "r0191",
+    "r0192",
+    "r0193",
+    "r0194",
+    "r0195",
+    "r0196",
+    "r0197",
+    "r0198",
+    "r0199",
+    "r0200",
+    "r0201",
+    "r0202",
+    "r0203",
+    "r0204",
+    "r0205",
+    "r0206",
+    "r0207",
+    "r0208",
+    "r0209",
+    "r0210",
+    "r0211",
+    "r0212",
+    "r0213",
+    "r0214",
+    "r0215",
+    "r0216"
+  ],
+  "agents": {
+    "implementer": [
+      "r0217",
+      "r0170",
+      "r0171",
+      "r0172",
+      "r0173",
+      "r0218",
+      "r0219",
+      "r0220",
+      "r0221",
+      "r0013",
+      "r0015",
+      "r0222",
+      "r0223",
+      "r0224",
+      "r0225",
+      "r0226",
+      "r0227",
+      "r0228",
+      "r0229",
+      "r0230",
+      "r0231",
+      "r0232",
+      "r0233",
+      "r0234",
+      "r0235",
+      "r0236",
+      "r0237",
+      "r0238",
+      "r0239",
+      "r0240",
+      "r0241",
+      "r0242",
+      "r0243",
+      "r0205",
+      "r0244",
+      "r0245",
+      "r0246",
+      "r0247",
+      "r0248",
+      "r0249",
+      "r0250",
+      "r0251",
+      "r0252",
+      "r0253",
+      "r0254",
+      "r0255",
+      "r0256",
+      "r0257",
+      "r0258",
+      "r0259",
+      "r0260",
+      "r0261",
+      "r0262",
+      "r0263",
+      "r0264",
+      "r0265",
+      "r0266",
+      "r0267",
+      "r0082",
+      "r0084",
+      "r0086",
+      "r0088",
+      "r0090",
+      "r0092",
+      "r0094",
+      "r0096",
+      "r0097",
+      "r0098",
+      "r0099",
+      "r0100",
+      "r0101",
+      "r0102",
+      "r0103",
+      "r0104",
+      "r0105",
+      "r0106",
+      "r0109",
+      "r0110",
+      "r0111",
+      "r0112",
+      "r0113",
+      "r0114",
+      "r0115",
+      "r0116",
+      "r0268",
+      "r0269",
+      "r0270",
+      "r0271",
+      "r0188",
+      "r0189",
+      "r0190",
+      "r0191",
+      "r0192",
+      "r0193",
+      "r0194",
+      "r0195",
+      "r0196",
+      "r0197",
+      "r0198",
+      "r0199",
+      "r0200",
+      "r0201",
+      "r0202",
+      "r0203",
+      "r0206",
+      "r0207",
+      "r0208",
+      "r0209",
+      "r0210",
+      "r0211",
+      "r0212",
+      "r0213",
+      "r0214",
+      "r0215",
+      "r0216"
+    ],
+    "investigator": [
+      "r0272",
+      "r0001",
+      "r0002",
+      "r0003",
+      "r0005",
+      "r0006",
+      "r0007",
+      "r0008",
+      "r0009",
+      "r0273",
+      "r0274",
+      "r0275",
+      "r0276",
+      "r0277",
+      "r0012",
+      "r0013",
+      "r0014",
+      "r0015",
+      "r0020",
+      "r0021",
+      "r0023",
+      "r0024",
+      "r0026",
+      "r0027",
+      "r0029",
+      "r0030",
+      "r0117",
+      "r0118",
+      "r0119",
+      "r0120",
+      "r0123",
+      "r0124",
+      "r0125",
+      "r0126",
+      "r0127",
+      "r0128",
+      "r0129",
+      "r0130",
+      "r0131",
+      "r0132",
+      "r0133",
+      "r0134",
+      "r0153",
+      "r0155",
+      "r0182",
+      "r0183",
+      "r0185",
+      "r0186",
+      "r0121",
+      "r0122",
+      "r0278",
+      "r0279",
+      "r0055",
+      "r0043",
+      "r0044",
+      "r0045",
+      "r0046",
+      "r0280",
+      "r0281",
+      "r0282",
+      "r0283",
+      "r0284",
+      "r0285",
+      "r0286",
+      "r0056",
+      "r0057",
+      "r0058",
+      "r0059",
+      "r0060",
+      "r0061",
+      "r0062",
+      "r0287",
+      "r0288",
+      "r0063",
+      "r0064",
+      "r0065",
+      "r0066",
+      "r0289",
+      "r0290",
+      "r0291",
+      "r0292",
+      "r0293",
+      "r0294",
+      "r0295",
+      "r0296",
+      "r0297",
+      "r0206",
+      "r0207",
+      "r0208",
+      "r0209",
+      "r0210",
+      "r0211",
+      "r0212",
+      "r0213",
+      "r0214",
+      "r0215",
+      "r0216"
+    ],
+    "reviewer": [
+      "r0298",
+      "r0218",
+      "r0037",
+      "r0217",
+      "r0204",
+      "r0205",
+      "r0043",
+      "r0044",
+      "r0045",
+      "r0046",
+      "r0047",
+      "r0048",
+      "r0049",
+      "r0050",
+      "r0051",
+      "r0052",
+      "r0053",
+      "r0054",
+      "r0055",
+      "r0056",
+      "r0057",
+      "r0058",
+      "r0059",
+      "r0060",
+      "r0061",
+      "r0062",
+      "r0063",
+      "r0064",
+      "r0065",
+      "r0066",
+      "r0281",
+      "r0299",
+      "r0067",
+      "r0068",
+      "r0069",
+      "r0070",
+      "r0071",
+      "r0072",
+      "r0073",
+      "r0074",
+      "r0075",
+      "r0076",
+      "r0300",
+      "r0301",
+      "r0077",
+      "r0078",
+      "r0236",
+      "r0237",
+      "r0238",
+      "r0239",
+      "r0302",
+      "r0303",
+      "r0304",
+      "r0257",
+      "r0258",
+      "r0259",
+      "r0260",
+      "r0261",
+      "r0262",
+      "r0263",
+      "r0305",
+      "r0306",
+      "r0307",
+      "r0308",
+      "r0079",
+      "r0080",
+      "r0081",
+      "r0082",
+      "r0083",
+      "r0084",
+      "r0085",
+      "r0086",
+      "r0087",
+      "r0088",
+      "r0089",
+      "r0090",
+      "r0091",
+      "r0092",
+      "r0093",
+      "r0094",
+      "r0095",
+      "r0096",
+      "r0309",
+      "r0310",
+      "r0311",
+      "r0312",
+      "r0105",
+      "r0106",
+      "r0109",
+      "r0110",
+      "r0111",
+      "r0112",
+      "r0113",
+      "r0114",
+      "r0115",
+      "r0116",
+      "r0097",
+      "r0098",
+      "r0099",
+      "r0100",
+      "r0101",
+      "r0102",
+      "r0103",
+      "r0104",
+      "r0038",
+      "r0188",
+      "r0189",
+      "r0190",
+      "r0191",
+      "r0192",
+      "r0193",
+      "r0194",
+      "r0195",
+      "r0196",
+      "r0197",
+      "r0198",
+      "r0199",
+      "r0200",
+      "r0201",
+      "r0202",
+      "r0203",
+      "r0206",
+      "r0207",
+      "r0208",
+      "r0209",
+      "r0210",
+      "r0211",
+      "r0212",
+      "r0213",
+      "r0214",
+      "r0215",
+      "r0216"
+    ],
+    "tdd-implementer": [
+      "r0217",
+      "r0313",
+      "r0314",
+      "r0315",
+      "r0316",
+      "r0317",
+      "r0318",
+      "r0319",
+      "r0320",
+      "r0321",
+      "r0322",
+      "r0323",
+      "r0324",
+      "r0325",
+      "r0326",
+      "r0327",
+      "r0170",
+      "r0171",
+      "r0172",
+      "r0173",
+      "r0218",
+      "r0236",
+      "r0237",
+      "r0238",
+      "r0239",
+      "r0240",
+      "r0241",
+      "r0242",
+      "r0243",
+      "r0205",
+      "r0244",
+      "r0245",
+      "r0246",
+      "r0247",
+      "r0248",
+      "r0249",
+      "r0250",
+      "r0251",
+      "r0252",
+      "r0253",
+      "r0254",
+      "r0255",
+      "r0256",
+      "r0257",
+      "r0258",
+      "r0259",
+      "r0260",
+      "r0261",
+      "r0262",
+      "r0263",
+      "r0264",
+      "r0265",
+      "r0307",
+      "r0308",
+      "r0082",
+      "r0084",
+      "r0105",
+      "r0106",
+      "r0109",
+      "r0110",
+      "r0328",
+      "r0188",
+      "r0189",
+      "r0190",
+      "r0191",
+      "r0192",
+      "r0193",
+      "r0194",
+      "r0195",
+      "r0196",
+      "r0197",
+      "r0198",
+      "r0199",
+      "r0200",
+      "r0201",
+      "r0202",
+      "r0203",
+      "r0206",
+      "r0207",
+      "r0208",
+      "r0209",
+      "r0210",
+      "r0211",
+      "r0212",
+      "r0213",
+      "r0214",
+      "r0215",
+      "r0216"
+    ],
+    "tdd-workflow": [
+      "r0272",
+      "r0329",
+      "r0330",
+      "r0331",
+      "r0332",
+      "r0333",
+      "r0334",
+      "r0335",
+      "r0336",
+      "r0337",
+      "r0338",
+      "r0339",
+      "r0340",
+      "r0341",
+      "r0342",
+      "r0343",
+      "r0344",
+      "r0345",
+      "r0346",
+      "r0347",
+      "r0348",
+      "r0349",
+      "r0350",
+      "r0351",
+      "r0352",
+      "r0353",
+      "r0354",
+      "r0006",
+      "r0007",
+      "r0008",
+      "r0009",
+      "r0273",
+      "r0274",
+      "r0275",
+      "r0276",
+      "r0277",
+      "r0012",
+      "r0013",
+      "r0014",
+      "r0015",
+      "r0224",
+      "r0020",
+      "r0021",
+      "r0023",
+      "r0024",
+      "r0026",
+      "r0027",
+      "r0029",
+      "r0030",
+      "r0117",
+      "r0118",
+      "r0119",
+      "r0120",
+      "r0121",
+      "r0122",
+      "r0123",
+      "r0124",
+      "r0125",
+      "r0126",
+      "r0127",
+      "r0128",
+      "r0129",
+      "r0130",
+      "r0131",
+      "r0132",
+      "r0133",
+      "r0134",
+      "r0153",
+      "r0155",
+      "r0183",
+      "r0186",
+      "r0355",
+      "r0356",
+      "r0357",
+      "r0358",
+      "r0359",
+      "r0360",
+      "r0361",
+      "r0362",
+      "r0363",
+      "r0364",
+      "r0365",
+      "r0366",
+      "r0367",
+      "r0368",
+      "r0369",
+      "r0370",
+      "r0371",
+      "r0372",
+      "r0034",
+      "r0216"
+    ],
+    "test-contract-designer": [
+      "r0298",
+      "r0373",
+      "r0374",
+      "r0218",
+      "r0375",
+      "r0279",
+      "r0376",
+      "r0377",
+      "r0378",
+      "r0379",
+      "r0380",
+      "r0381",
+      "r0280",
+      "r0382",
+      "r0383",
+      "r0384",
+      "r0385",
+      "r0386",
+      "r0387",
+      "r0388",
+      "r0389",
+      "r0053",
+      "r0054",
+      "r0055",
+      "r0043",
+      "r0044",
+      "r0045",
+      "r0046",
+      "r0047",
+      "r0056",
+      "r0057",
+      "r0058",
+      "r0059",
+      "r0060",
+      "r0061",
+      "r0062",
+      "r0063",
+      "r0064",
+      "r0065",
+      "r0066",
+      "r0035",
+      "r0036",
+      "r0206",
+      "r0207",
+      "r0208",
+      "r0209",
+      "r0210",
+      "r0211",
+      "r0212",
+      "r0213",
+      "r0214",
+      "r0215",
+      "r0216"
+    ],
+    "test-writer": [
+      "r0298",
+      "r0390",
+      "r0391",
+      "r0392",
+      "r0393",
+      "r0394",
+      "r0395",
+      "r0396",
+      "r0397",
+      "r0398",
+      "r0399",
+      "r0400",
+      "r0401",
+      "r0402",
+      "r0403",
+      "r0404",
+      "r0405",
+      "r0406",
+      "r0407",
+      "r0170",
+      "r0171",
+      "r0019",
+      "r0017",
+      "r0408",
+      "r0409",
+      "r0410",
+      "r0218",
+      "r0375",
+      "r0217",
+      "r0411",
+      "r0412",
+      "r0238",
+      "r0239",
+      "r0236",
+      "r0237",
+      "r0413",
+      "r0414",
+      "r0415",
+      "r0302",
+      "r0416",
+      "r0417",
+      "r0418",
+      "r0279",
+      "r0376",
+      "r0419",
+      "r0377",
+      "r0378",
+      "r0379",
+      "r0380",
+      "r0420",
+      "r0381",
+      "r0384",
+      "r0421",
+      "r0385",
+      "r0422",
+      "r0423",
+      "r0424",
+      "r0386",
+      "r0387",
+      "r0053",
+      "r0054",
+      "r0055",
+      "r0043",
+      "r0044",
+      "r0045",
+      "r0046",
+      "r0047",
+      "r0056",
+      "r0057",
+      "r0058",
+      "r0059",
+      "r0060",
+      "r0061",
+      "r0062",
+      "r0063",
+      "r0064",
+      "r0065",
+      "r0066",
+      "r0305",
+      "r0306",
+      "r0307",
+      "r0308",
+      "r0082",
+      "r0084",
+      "r0425",
+      "r0110",
+      "r0426",
+      "r0041",
+      "r0042",
+      "r0427",
+      "r0428",
+      "r0429",
+      "r0135",
+      "r0136",
+      "r0137",
+      "r0138",
+      "r0139",
+      "r0140",
+      "r0143",
+      "r0144",
+      "r0145",
+      "r0146",
+      "r0141",
+      "r0142",
+      "r0147",
+      "r0148",
+      "r0149",
+      "r0150",
+      "r0151",
+      "r0152",
+      "r0430",
+      "r0431",
+      "r0154",
+      "r0156",
+      "r0157",
+      "r0022",
+      "r0025",
+      "r0028",
+      "r0031",
+      "r0432",
+      "r0188",
+      "r0189",
+      "r0190",
+      "r0191",
+      "r0192",
+      "r0193",
+      "r0194",
+      "r0195",
+      "r0196",
+      "r0197",
+      "r0198",
+      "r0199",
+      "r0200",
+      "r0201",
+      "r0202",
+      "r0203",
+      "r0206",
+      "r0207",
+      "r0208",
+      "r0209",
+      "r0210",
+      "r0211",
+      "r0212",
+      "r0213",
+      "r0214",
+      "r0215",
+      "r0010",
+      "r0011",
+      "r0164",
+      "r0165",
+      "r0216"
+    ],
+    "workflow": [
+      "r0272",
+      "r0329",
+      "r0330",
+      "r0331",
+      "r0332",
+      "r0333",
+      "r0334",
+      "r0335",
+      "r0336",
+      "r0337",
+      "r0338",
+      "r0339",
+      "r0340",
+      "r0341",
+      "r0342",
+      "r0343",
+      "r0344",
+      "r0345",
+      "r0348",
+      "r0349",
+      "r0350",
+      "r0351",
+      "r0352",
+      "r0353",
+      "r0354",
+      "r0006",
+      "r0007",
+      "r0008",
+      "r0009",
+      "r0273",
+      "r0274",
+      "r0275",
+      "r0276",
+      "r0277",
+      "r0012",
+      "r0013",
+      "r0014",
+      "r0015",
+      "r0224",
+      "r0026",
+      "r0029",
+      "r0433",
+      "r0346",
+      "r0347",
+      "r0020",
+      "r0023",
+      "r0021",
+      "r0024",
+      "r0026",
+      "r0029",
+      "r0027",
+      "r0030",
+      "r0117",
+      "r0118",
+      "r0119",
+      "r0120",
+      "r0121",
+      "r0122",
+      "r0123",
+      "r0124",
+      "r0125",
+      "r0126",
+      "r0127",
+      "r0128",
+      "r0129",
+      "r0130",
+      "r0131",
+      "r0132",
+      "r0133",
+      "r0134",
+      "r0153",
+      "r0155",
+      "r0183",
+      "r0186",
+      "r0355",
+      "r0356",
+      "r0357",
+      "r0358",
+      "r0359",
+      "r0360",
+      "r0361",
+      "r0362",
+      "r0363",
+      "r0364",
+      "r0365",
+      "r0366",
+      "r0367",
+      "r0434",
+      "r0371",
+      "r0372",
+      "r0034",
+      "r0216"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "athanase",
+  "coverage": "project-files-only",
+  "files": [
+    {
+      "path": ".opencode/agents/implementer.md",
+      "sha256": "0f0a6e4ee09d974f31465063e77a991c1f3741089f734d1ca653bb0e29880399"
+    },
+    {
+      "path": ".opencode/agents/investigator.md",
+      "sha256": "9cc283b26704ee01b46989750f0e78ef68eed83c9f82243c8d3d68b77be4ad66"
+    },
+    {
+      "path": ".opencode/agents/reviewer.md",
+      "sha256": "4a94b496ca3316b6b93b095faa37c76920a411d35385917986ffe5ea8c7d61e8"
+    },
+    {
+      "path": ".opencode/agents/tdd-implementer.md",
+      "sha256": "522714b9a3925a599d68bc648a2424b6d9a22e5a8800c73b873309bcfaf37c60"
+    },
+    {
+      "path": ".opencode/agents/tdd-workflow.md",
+      "sha256": "726453de46c75d4633e40767138282a8f02a98086056eb4c4fcf331f3da224e1"
+    },
+    {
+      "path": ".opencode/agents/test-contract-designer.md",
+      "sha256": "69474e1f223870e935d103dc15229242fe27aa60a031c6eacd1b80c95ee81a13"
+    },
+    {
+      "path": ".opencode/agents/test-writer.md",
+      "sha256": "33aab167c9b295ae7e8370bededbfc90546e4d6ffc27b355ad3706bd3c866573"
+    },
+    {
+      "path": ".opencode/agents/workflow.md",
+      "sha256": "746910e0d32d93c11c2388aa7d6600e109419c95447ba3ab1c60c026558eb69e"
+    },
+    {
+      "path": ".opencode/skills/independent-review/SKILL.md",
+      "sha256": "b52e1f0969f7c4d56aa6c2a5cd364a6a9bcbf276a1fe0fac59602b8cf36acbea"
+    },
+    {
+      "path": ".opencode/skills/mission-resume/SKILL.md",
+      "sha256": "536df52b8d1cf774dbab3fa6bcc7e0f9743776cfe817a8bc87c0209e80a6103e"
+    },
+    {
+      "path": ".opencode/skills/performance-analysis/SKILL.md",
+      "sha256": "c4a34aa6b8b57eb7f478d7d80200ed1773ba1b9a9dba7d7b2040da5a07eeef85"
+    },
+    {
+      "path": ".opencode/skills/project-resources/SKILL.md",
+      "sha256": "63984c4089eca1dfb5f345babe941ef468a83b6543bfca3f9aa9ba94b87fa7e4"
+    },
+    {
+      "path": ".opencode/skills/technical-diagnosis/SKILL.md",
+      "sha256": "628d872d357ec8959c06c7b21efb7439e76889206f03923610b2d68818410a37"
+    },
+    {
+      "path": ".opencode/skills/test-design/SKILL.md",
+      "sha256": "461e73c99e460e94e55b59b13b77ceb0f0d48e6ab9de79fdab15d18aa8c3514a"
+    },
+    {
+      "path": "opencode.jsonc",
+      "sha256": "06c0577cf9c89e1cb6c44aa68a315970776e89d5d4fd28d7d9166f97b9a0d32c"
+    }
+  ]
+}

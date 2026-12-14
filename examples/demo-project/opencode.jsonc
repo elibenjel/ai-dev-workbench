@@ -1,0 +1,10 @@
+{
+  // Synthetic configuration: exercises the tool, never a production policy.
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "*", "effect": "deny" },
+    { "action": "shell", "resource": "*", "effect": "deny" },
+    { "action": "external_directory", "resource": "*", "effect": "deny" }
+  ],
+  "references": {}
+}

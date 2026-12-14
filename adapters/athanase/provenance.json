@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "source": "athanase.zip fourni par le propriétaire dans cette conversation",
+  "archiveSha256": "39308aefacf6023f158733117f93d80e9d1bdd0827e79922c68262d6b6e69f85",
+  "inspectedOn": "2026-12-14",
+  "gitCommit": null,
+  "scope": ["opencode.jsonc", ".opencode/agents/*.md", ".opencode/skills/*/SKILL.md"],
+  "additionalMethodSources": [
+    "AGENTS.md",
+    "docs/DOCUMENTATION.md",
+    "docs/architecture/TEST-STRATEGY.md",
+    "docs/architecture/ERRORS-AND-TELEMETRY.md"
+  ],
+  "ownerPromptSha256": "057a3b55a838f293eaa7900bb72435b88165c6ce5a422ca532d0ae6e56fb3a72",
+  "qualification": "Source capture and offline parity only; no native OpenCode execution"
+}
