@@ -13,6 +13,19 @@ function normalize(rule: Permission, home?: string): Permission {
   const resource = rule.resource.replace(/^(?:~|\$HOME)(?=\/|$)/, home.replace(/\/$/, ''));
   return { ...rule, resource };
 }
+// Accept the source string and the exact native V2 model pair. Do not coerce,
+// trim or discard unknown fields when qualifying a pinned model.
+function matchesPinnedModel(actual: unknown, expected: unknown): boolean {
+  if (typeof expected !== 'string') return false;
+  if (typeof actual === 'string') return actual === expected;
+  if (!actual || typeof actual !== 'object' || Array.isArray(actual)) return false;
+  const model = actual as Record<string, unknown>;
+  if (Object.keys(model).sort().join(',') !== 'id,providerID') return false;
+  const { providerID, id } = model;
+  if (typeof providerID !== 'string' || typeof id !== 'string' ||
+      !providerID.trim() || !id.trim() || providerID.includes('/')) return false;
+  return `${providerID}/${id}` === expected;
+}
 /** Compare only what the export exposes. Unknown preceding rules are retained
  * as unqualified evidence; matching a suffix never proves effective access. */
 export function compareRuntime(snapshot: Snapshot, text: string, home?: string) {
@@ -33,7 +46,7 @@ export function compareRuntime(snapshot: Snapshot, text: string, home?: string) 
     const actual = agents.get(expected.id);
     if (!actual) fail(`agent natif absent: ${expected.id}`);
     if (actual.mode !== expected.metadata.mode) fail(`mode natif différent: ${expected.id}`);
-    if (expected.metadata.model !== undefined && !isDeepStrictEqual(actual.model, expected.metadata.model)) fail(`modèle épinglé différent ou forme non prise en charge: ${expected.id}`);
+    if (expected.metadata.model !== undefined && !matchesPinnedModel(actual.model, expected.metadata.model)) fail(`modèle épinglé différent ou forme non prise en charge: ${expected.id}`);
     const actualRules = permissions(actual.permissions, `permissions natives ${expected.id}`).map(rule => normalize(rule, home));
     const expectedList = expectedRules(snapshot, expected.id).map(rule => normalize(rule, home));
     if (actualRules.length < expectedList.length || !isDeepStrictEqual(actualRules.slice(actualRules.length - expectedList.length), expectedList)) {

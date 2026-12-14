@@ -11,7 +11,7 @@ L'issue officielle 32825 décrit une divergence de `OPENCODE_CONFIG_DIR` : rempl
 ## Travail suivant
 
 1. Relever version CLI/serveur et aide native des diagnostics disponibles. Conserver la commande et son origine.
-2. Exporter les agents courants dans **un fichier ordinaire avant parsing**. Le piping direct a déjà été observé tronqué sur l'installation de l'opérateur.
+2. Exporter les agents courants dans **un fichier ordinaire avant parsing**. Le piping direct a déjà été observé tronqué sur l'installation de l'opérateur. Sur OpenCode v2.0.15, l'opérateur a aussi observé un tableau `[]`, puis 15 agents après avoir ouvert `opencode` dans le projet et relancé `opencode debug agents --log-level debug --print-logs`. La cause n'est pas isolée. Vérifier la présence des rôles attendus avant comparaison ; en cas de tableau vide, vérifier l'initialisation du contexte projet, sans redémarrage automatique ni modification des permissions.
 3. Établir le mécanisme de chargement externe exact sur cette version, avec un projet synthétique sans setup local concurrent et un serveur privé. Aucun retrait du setup Athanase à ce stade.
 4. Comparer les règles dans l'ordre, les modes, les modèles épinglés, les prompts et les sources de skills effectivement chargés. Inspecter les contributions globales/système et les agents supplémentaires.
 5. Faire charger les skills par les rôles concernés et vérifier des lectures positives et des refus ciblés avec des fixtures factices. Ne jamais tester un refus destructif contre une vraie cible ; utiliser uniquement une opération sans effet et une ressource synthétique.
@@ -20,7 +20,7 @@ L'issue officielle 32825 décrit une divergence de `OPENCODE_CONFIG_DIR` : rempl
 
 ## Comparateur disponible
 
-La forme actuellement acceptée est un tableau JSON d'agents avec `id`, `mode`, `permissions` (triplets V2) et `model` chaîne pour les rôles épinglés. Une autre forme est un échec explicite à examiner, pas une autorisation d'ignorer le contrôle.
+Le comparateur accepte un tableau JSON d'agents avec `id`, `mode`, `permissions` (triplets V2) et, pour les rôles épinglés, `model` sous forme de chaîne `provider/model` ou de paire native V2 `{"providerID":"provider","id":"model"}`. La paire doit comporter exactement ces deux champs texte non vides, sans `/` dans le fournisseur. Les valeurs sont comparées sans modification ni fallback. Une forme inconnue, un modèle absent ou un fournisseur/modèle différent reste un échec explicite.
 
 Après export natif selon l'aide effectivement disponible, l'opérateur peut lancer :
 

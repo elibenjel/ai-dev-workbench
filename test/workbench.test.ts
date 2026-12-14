@@ -162,6 +162,37 @@ test('runtime comparison leaves an explicit native qualification gap', async t =
   assert.equal(result.agents[0]!.unqualifiedPrefixRules, 1);
 });
 
+test('runtime comparison accepts the native V2 model pair without qualifying inherited models', async t => {
+  const { snapshot, runtime } = await runtimeFixture(t);
+  const native = runtime.map(agent => agent.id === 'reviewer'
+    ? { ...agent, model: { id: 'reviewer', providerID: 'example' } }
+    : { ...agent, model: { id: 'session-model', providerID: 'example' } });
+  const result = compareRuntime(snapshot, encode(native));
+  assert.equal(result.status, 'PROJECT_SUFFIX_MATCH');
+  assert.equal(result.nativeQualification, 'INCOMPLETE');
+  assert.equal(result.agents.find(agent => agent.id === 'reviewer')!.modelCheck, 'MATCH');
+  assert.equal(result.agents.find(agent => agent.id === 'workflow')!.modelCheck, 'INHERITED_NOT_CHECKED');
+});
+
+test('native V2 model comparison rejects different or unsupported pinned model representations', async t => {
+  const { snapshot, runtime } = await runtimeFixture(t);
+  const invalidModels = [
+    { id: 'other', providerID: 'example' },
+    { id: 'reviewer', providerID: 'other' },
+    { id: 'reviewer', providerId: 'example' },
+    { id: 'reviewer', providerID: 'example', extra: true },
+    { id: 'reviewer' }, { providerID: 'example' },
+    { id: '', providerID: 'example' }, { id: 'reviewer', providerID: '' },
+    { id: 'reviewer ', providerID: 'example' },
+    { id: 1, providerID: 'example' }, { id: 'reviewer', providerID: 1 },
+    ['example', 'reviewer'], null, undefined,
+  ];
+  for (const model of invalidModels) {
+    const native = runtime.map(agent => agent.id === 'reviewer' ? { ...agent, model } : agent);
+    assert.throws(() => compareRuntime(snapshot, encode(native)), /modèle épinglé.*reviewer/, JSON.stringify(model));
+  }
+});
+
 test('runtime comparison rejects changed role/model/order, duplicates and extra roles', async t => {
   const { snapshot, runtime } = await runtimeFixture(t);
   const changed = structuredClone(runtime);
