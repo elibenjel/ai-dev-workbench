@@ -1,0 +1,30 @@
+# Lanceur quotidien
+
+Sur la machine personnelle actuelle, installer le lien (sans écraser un fichier existant) :
+
+```bash
+mkdir -p "$HOME/.local/bin"
+ln -s "$HOME/dev/ai-dev-workbench/bin/wb" "$HOME/.local/bin/wb"
+hash -r
+```
+
+Depuis la racine Implementation Library, `wb` réutilise le candidat existant ou
+le compose s'il est absent. Après modification de la méthode ou du profil,
+quitter OpenCode puis utiliser `wb --refresh`. L'ancien candidat est conservé
+sous `previous.*` dans le dossier d'état ; le propriétaire peut supprimer ces
+sauvegardes lorsqu'elles ne sont plus utiles. En cas d'échec de composition,
+le lanceur restaure l'ancien candidat s'il existe et ne lance pas OpenCode.
+Une première composition interrompue peut laisser un candidat partiel à examiner.
+
+Le chemin stable est nécessaire aux permissions et liens absolus du profil.
+Ne pas rafraîchir pendant une session lancée manuellement avec ce candidat.
+Le verrou `flock` empêche deux invocations concurrentes de `wb`, pas les
+lancements manuels. Le lanceur ne modifie pas les permissions du profil.
+
+L'association est explicite et limitée au pilote. Node 24.24.0 installé par fnm
+est utilisé uniquement pour la composition ; OpenCode 2.5.1 est lancé depuis
+le projet avec son PATH inchangé et la variable OPENCODE_CONFIG_DIR limitée à
+cette invocation. Les chemins sont ceux de la machine actuelle ; aucune
+installation automatique. Les autres projets, notamment Athanase, continuent
+à utiliser `opencode` normalement. Pour désinstaller, retirer uniquement le
+lien personnel `~/.local/bin/wb` après avoir vérifié sa cible.

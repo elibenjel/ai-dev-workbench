@@ -44,12 +44,12 @@ Les dossiers déjà présents sont refusés ; choisir un nouveau suffixe pour un
 | Partie | Utilité | État |
 | --- | --- | --- |
 | `src/` | Capture, intégrité, factorisation ordonnée, composition, contrôle du profil, comparaison d'un export natif | Implémenté, tests hors ligne |
-| `method/` | Huit rôles, six skills, politiques de tests, diagnostics, logs, reprise et revue | Gabarits génériques ; non activés |
+| `method/` | Huit rôles, six skills, politiques de tests, diagnostics, logs, reprise et revue | Gabarits génériques ; activés sur le pilote |
 | `adapters/athanase/` | Référence exacte des 15 fichiers de setup de l'archive récente et catalogue de règles | Vérification statique disponible |
 | `examples/demo-project/` | Second projet synthétique pour essayer la préparation | Exemple hors ligne ; modèle fictif |
 | `docs/` | Architecture, adaptation, qualification native et suite du travail | Guides opératoires |
 
-La composition de cette version utilise **les instructions importées de la référence**. Elle ne les remplace pas encore par les gabarits de `method/`. Cela permet de séparer la vérification d'équivalence de la généralisation des instructions et des changements de droits.
+La commande `compose` utilise **les instructions importées de la référence**. La commande distincte `compose-method` utilise les gabarits de `method/`. Cela permet de séparer la vérification d'équivalence de la généralisation des instructions et des changements de droits.
 
 La référence Athanase comporte **1 035 occurrences de permissions**, représentées par **434 triplets distincts** et des séquences d'identifiants. Les **601 occurrences répétées sont conservées** à leur position. Une règle répétée peut compter dans une politique ordonnée : ce nombre ne désigne pas 601 protections supprimables.
 
@@ -62,15 +62,18 @@ La référence Athanase comporte **1 035 occurrences de permissions**, représen
 | `verify --snapshot …` | Vérifier les fichiers, leurs empreintes et l'expansion du catalogue |
 | `doctor --profile …` | Ajouter la vérification de concordance avec les fichiers actuels du projet |
 | `compose --profile … --out …` | Écrire un candidat neuf dont la couche projet est sémantiquement équivalente |
+| `compose-method --project … --profile … --out …` | Préparer la méthode générique avec un profil explicite |
 | `compare --snapshot … --runtime … [--home …]` | Comparer les modes, modèles épinglés et séquences finales de règles dans un export JSON fourni |
 
 Tout échec retourne un code non nul. `OFFLINE_OK` qualifie exclusivement le contrôle statique. `PROJECT_SUFFIX_MATCH` laisse toujours la qualification native **INCOMPLETE** : préfixes, agents natifs, prompts, skills et refus effectifs restent à examiner.
 
-## Pourquoi il n'y a pas encore de commande `start`
+## Lancement quotidien (WB-03D)
 
-Le comportement de la configuration externe et du serveur partagé doit être établi sur la version réellement installée. Les documents OpenCode actuels ne suffisent pas à certifier le comportement de la version 2.0.15 observée auparavant. [Le protocole natif](docs/NATIVE-QUALIFICATION.md) prépare cette étape.
-
-Le candidat conserve une arborescence de projet pour inspection. **Ce n'est pas encore un dossier global prêt à charger.** Ne pas le copier par-dessus le setup d'Athanase ou le placer en configuration globale. Aucun démarrage, changement de service, migration de setup, commit ni déploiement n'est réalisé par cet outil.
+Le lanceur externe `bin/wb` est distinct du CLI de préparation. Voir
+[installation et usage](docs/LAUNCHER.md). Implementation Library est le premier
+profil actif : composition et consultation externe observées par le propriétaire.
+La qualification de sécurité reste incomplète selon [la décision d'acceptation](docs/QUALIFICATION-ACCEPTANCE.md).
+Athanase conserve son lancement historique.
 
 ## Suite de lecture
 

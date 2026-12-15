@@ -4,9 +4,25 @@
 
 Conduire une capacité cohérente approuvée jusqu'à ses preuves et sa revue. Découper pour une dépendance réelle, un risque indépendant ou une décision manquante ; les étapes internes ne deviennent pas des missions et approbations supplémentaires.
 
-Lire au départ les instructions applicables, le rôle, l'état courant et le contrat exact. Vérifier une fois la base utile, les modifications préexistantes, les nouveaux fichiers et les gels actifs. Un diff suivi vide ne prouve pas un checkout propre. En continuation, lire les deltas ; après interruption, appliquer `mission-resume`.
+Lire au départ les instructions applicables, le rôle et le contrat exact ; établir l'état utile depuis les sources actuelles et le checkpoint disponible. Aucun fichier CURRENT_STATE.md ni registre d'état équivalent n'est requis. Vérifier une fois la base utile, les modifications préexistantes, les nouveaux fichiers et les gels actifs. Un diff suivi vide ne prouve pas un checkout propre. En continuation, lire les deltas ; après interruption, appliquer `mission-resume`.
 
 Le contrat décrit l'attendu, le code l'existant et une preuve l'observation sur une base précise. Ne jamais substituer l'un aux autres. Une source historique, un résumé ou un rapport d'agent ne décide pas d'un nouveau comportement.
+
+## Simplicité et proportionnalité
+
+Privilégier la solution la plus simple qui satisfait durablement le besoin établi, les contraintes du projet et les garanties requises (KISS).
+
+Ne pas introduire de fonctionnalité, abstraction, dépendance, infrastructure, configuration ou mécanisme d'extension pour un besoin seulement hypothétique (YAGNI). Réutiliser l'existant lorsqu'il est adapté, sans généralisation prématurée.
+
+Évaluer la complexité globale d'une solution, son coût de maintenance, ses dépendances et ses risques, et non uniquement sa facilité d'implémentation immédiate. La simplicité n'est pas une minimisation artificielle du nombre de lignes.
+
+Lorsqu'une difficulté technique entraîne une extension significative du périmètre, réexaminer le besoin initial, les garanties réellement nécessaires et la valeur du travail supplémentaire. Envisager une solution plus simple, un report ou l'acceptation explicite d'un compromis avant de développer un mécanisme compensatoire. Soumettre au porteur les arbitrages matériels hors mandat.
+
+Proportionner les investigations, tests, preuves et revues aux risques concrets, à la criticité et à la réversibilité des changements. Réutiliser les preuves valides et arrêter les travaux dont l'apport devient insuffisant, sans omettre les contrôles requis.
+
+Respecter les technologies, conventions et contraintes de l'environnement cible. Éviter les couplages inutiles sans rechercher une portabilité, une extensibilité ou une indépendance technique non demandée.
+
+Ces principes ne permettent ni de réduire silencieusement les garanties approuvées, ni de contourner une permission, un contrat, une protection ou une décision humaine. Tout compromis matériel doit être explicite.
 
 ## Propriété du travail
 

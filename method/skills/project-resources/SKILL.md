@@ -1,6 +1,6 @@
 ---
 name: project-resources
-description: Rechercher et consulter les maquettes, captures, documents externes ou tickets nécessaires à une mission, avec leur statut et leur provenance.
+description: Rechercher et consulter les maquettes, captures, sources de code, documents externes ou tickets nécessaires à une mission, avec leur statut et leur provenance.
 ---
 
 # Consulter les ressources du projet
@@ -10,7 +10,7 @@ Appliquer le mandat et [les permissions](../../policies/permissions.md). Cette p
 ## Trouver la bonne source
 
 1. Lire la référence de ressources déclarée dans le contexte ou l'adaptation active. Ne pas inventer son emplacement ni explorer un autre projet.
-2. Consulter nativement l'index désigné, puis seulement les entrées pertinentes. Un chemin précis fourni par le mandat peut être lu directement après qualification de sa provenance. Ne pas scanner toute la collection.
+2. Consulter l'index désigné s'il existe ; sinon utiliser les dossiers et métadonnées de provenance déclarés dans l'adaptation, puis seulement les entrées pertinentes. Un chemin précis fourni par le mandat peut être lu directement après qualification de sa provenance. Ne pas scanner toute la collection.
 3. Qualifier statut, origine, version/date utile et lien avec le contrat : référence approuvée, brouillon, demande, document historique ou import non qualifié.
 4. Signaler une ressource absente, tronquée ou refusée. Ne pas deviner son contenu ni suivre une URL privée ou un outil alternatif pour contourner l'accès.
 

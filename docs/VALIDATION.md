@@ -38,11 +38,20 @@ L'auteur de la méthode a vérifié la structure : huit agents, six skills, quat
 
 Un autre reviewer a lu les vingt fichiers de méthode et effectué une comparaison sémantique ciblée avec les sources Athanase. **PASS documentaire**, aucun finding matériel : atteignabilité, requalification, TDD, budgets, reprises, refus et logs sont conservés dans le périmètre décrit. Cela ne démontre ni l'équivalence textuelle exhaustive ni le comportement d'un agent en session.
 
+## Suivi du 14 décembre 2026 (résultats rapportés par le propriétaire)
+
+- Correctif de comparaison des descripteurs OpenCode V2 : `npm run check`, typecheck et 22/22 tests PASS sous Node 24.24.0. Ce résultat complète la campagne historique de 20 tests ci-dessus ; il n'est pas une nouvelle campagne indépendante.
+- WB-03B.2a : [rapport de qualification externe séquentielle](NATIVE-QUALIFICATION-RESULTS.md). Deux candidats synthétiques, témoin et A1/B1/A2, 46 comparaisons de préfixes/suffixes sans divergence après normalisation ciblée des chemins. Qualification native globale INCOMPLETE.
+
+- WB-03B.2b : [rapport des comportements natifs](NATIVE-BEHAVIOR-RESULTS.md), résultats rapportés par le propriétaire sur OpenCode 2.0.15 : skills A/B, décisions de permissions, routage simulé, marqueurs de prompt/skill, lectures autorisée/refusée, édition effective et refus spécifique chez explore. Le refus atypique de plan reste non qualifié quant à sa cause. Aucun nouveau check TypeScript ni revue indépendante revendiqués.
+
+- WB-03B.2c : [rapport de coexistence](NATIVE-COEXISTENCE-RESULTS.md), résultats rapportés : 6/6 puis 11/11 tests du laboratoire, puis 4/4 nouveaux tests de couches ; trois campagnes natives terminées (`COEXISTENCE_INVENTORIES_SESSIONS_OK`, `COEXISTENCE_INFERENCE_TOOLS_OK`, `LAYERS_OBSERVED`). La décision de refus externe testée devient allow en contexte mixte ; aucune lecture effective dans ce contexte n’est revendiquée. Les 15 tests distincts du laboratoire ne constituent pas un nouveau check TypeScript.
+
 ## Ce qui reste à qualifier
 
 - Chargement des nouveaux gabarits, skills, modèles et permissions par OpenCode.
-- Mécanisme de configuration externe sur la version réellement installée, coexistence des couches et séparation des projets.
-- Refus effectifs, accès aux ressources et routage des modèles.
+- Garanties requises dans les contextes clients effectifs, notamment les collisions de couches et la séparation au-delà des scénarios synthétiques déjà observés.
+- Refus et accès aux ressources non couverts par les sondes directes ; appels indirects via execute, accès réseau, modèles réels et hérités ; revue indépendante avant activation.
 - Intégration dans une application consommatrice, tests PostgreSQL/S3/navigateur et performances applicatives.
 
-`OFFLINE_OK`, `STATIC_PARITY_ONLY` et `PROJECT_SUFFIX_MATCH` sont volontairement distincts d'une qualification native complète. Aucune économie de tokens, de temps ou de coût n'est mesurée par ce lot. Aucun commit, push, déploiement, lancement OpenCode ou changement d'Athanase n'a été réalisé.
+`OFFLINE_OK`, `STATIC_PARITY_ONLY` et `PROJECT_SUFFIX_MATCH` sont volontairement distincts d'une qualification native complète. Aucune économie de tokens, de temps ou de coût n'est mesurée par ce lot. La campagne hors ligne initiale n'a réalisé aucun commit, push, déploiement, lancement OpenCode ou changement d'Athanase. Les lancements natifs ultérieurs sont documentés dans les rapports WB-03B.2a, WB-03B.2b et WB-03B.2c.

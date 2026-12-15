@@ -28,7 +28,12 @@ function matchesPinnedModel(actual: unknown, expected: unknown): boolean {
 }
 /** Compare only what the export exposes. Unknown preceding rules are retained
  * as unqualified evidence; matching a suffix never proves effective access. */
-export function compareRuntime(snapshot: Snapshot, text: string, home?: string) {
+export function compareRuntime(snapshot: Snapshot, text: string, home?: string, engineVersion?: string) {
+  if (engineVersion !== undefined && !['2.0.15', '2.5.1'].includes(engineVersion)) fail('version de comparaison non prise en charge');
+  const postfix: Permission[] = engineVersion === '2.5.1' ? [
+    { action: 'browser', resource: '*', effect: 'deny' },
+    { action: 'skill', resource: 'browser', effect: 'deny' },
+  ] : [];
   if (home !== undefined && !path.isAbsolute(home)) fail('--home doit être absolu');
   const input = json(text, 'export natif');
   if (!Array.isArray(input)) fail('export natif: tableau JSON attendu');
@@ -49,14 +54,16 @@ export function compareRuntime(snapshot: Snapshot, text: string, home?: string) 
     if (expected.metadata.model !== undefined && !matchesPinnedModel(actual.model, expected.metadata.model)) fail(`modèle épinglé différent ou forme non prise en charge: ${expected.id}`);
     const actualRules = permissions(actual.permissions, `permissions natives ${expected.id}`).map(rule => normalize(rule, home));
     const expectedList = expectedRules(snapshot, expected.id).map(rule => normalize(rule, home));
-    if (actualRules.length < expectedList.length || !isDeepStrictEqual(actualRules.slice(actualRules.length - expectedList.length), expectedList)) {
+    const tail = [...expectedList, ...postfix];
+    if (actualRules.length < tail.length || !isDeepStrictEqual(actualRules.slice(actualRules.length - tail.length), tail)) {
       fail(`séquence finale de permissions différente: ${expected.id}`);
     }
-    const prefix = actualRules.slice(0, actualRules.length - expectedList.length);
+    const prefix = actualRules.slice(0, actualRules.length - tail.length);
     return { id: expected.id, projectRulesMatch: true, modelCheck: expected.metadata.model === undefined ? 'INHERITED_NOT_CHECKED' : 'MATCH',
+      observedPostfix: actualRules.slice(actualRules.length - postfix.length),
       unqualifiedPrefixRules: prefix.length, prefixSha256: sha256(JSON.stringify(prefix)) };
   });
-  return { status: 'PROJECT_SUFFIX_MATCH', nativeQualification: 'INCOMPLETE', exportSha256: sha256(text), agents: results,
+  return { status: postfix.length ? 'PROJECT_BLOCK_AND_POSTFIX_MATCH' : 'PROJECT_SUFFIX_MATCH', declaredEngineVersion: engineVersion ?? null, nativeQualification: 'INCOMPLETE', exportSha256: sha256(text), agents: results,
     additionalKnownIds: [...agents.keys()].filter(id => nativeIds.has(id) && !projectIds.has(id)),
     limits: ['Les préfixes, agents natifs, prompts, skills et refus effectifs restent à qualifier.',
       'Le fichier fourni ne prouve ni sa date, ni le serveur, ni le modèle effectivement servi.'] };

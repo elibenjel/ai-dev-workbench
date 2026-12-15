@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+fail() { printf 'wb: %s\n' "$*" >&2; exit 1; }
+refresh=false
+if [[ ${1:-} == --refresh ]]; then refresh=true; shift; fi
+[[ $# == 0 ]] || fail 'usage : wb [--refresh]'
+WB=$(cd -- "$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")/.." && pwd -P)
+PROJECT=$(pwd -P)
+# Association explicite : aucun profil implicite pour un autre projet.
+[[ "$PROJECT" == "$HOME/dev/implementation-library" ]] || fail 'lancer depuis la racine Implementation Library'
+PROFILE="$WB/adapters/implementation-library/profile"
+STATE="$HOME/.local/state/ai-dev-workbench/implementation-library"
+OUT="$STATE/candidate"
+OPENCODE="$HOME/.local/bin/opencode"
+NODE="$HOME/.local/share/fnm/node-versions/v24.24.0/installation/bin/node"
+[[ -x "$OPENCODE" ]] || fail 'OpenCode commun absent'
+[[ -f "$PROFILE/opencode.jsonc" && -f "$PROFILE/PROJECT.md" ]] || fail 'profil absent'
+[[ -f "$HOME/dev/implementation-library-resources/sources/athanase/SOURCE.md" ]] || fail 'source Athanase non préparée'
+[[ -d "$PROJECT/private/work" ]] || fail 'préparer private/work avant le lancement'
+mkdir -p -- "$STATE"
+[[ $(realpath -- "$STATE") == "$STATE" ]] || fail 'chemin état redirigé'
+exec 9>"$STATE/launch.lock"
+flock -n 9 || fail 'un autre lanceur utilise ce candidat'
+[[ ! -L "$OUT" ]] || fail 'candidat symbolique refusé'
+if $refresh || [[ ! -e "$OUT" ]]; then
+  [[ -x "$NODE" ]] || fail 'Node 24.24.0 du Workbench absent'
+  if [[ -e "$OUT" ]]; then
+    [[ -d "$OUT" && -f "$OUT/opencode.jsonc" ]] || fail 'candidat existant non reconnu'
+    BACKUP=$(mktemp -d "$STATE/previous.XXXXXXXX")
+    mv -- "$OUT" "$BACKUP/candidate"
+    printf 'Ancien candidat conservé : %s/candidate\n' "$BACKUP"
+  fi
+  # Ne change ni PATH ni version Node du projet ; seul le composeur utilise Node 24.
+  if ! "$NODE" "$WB/src/cli.ts" compose-method --project "$PROJECT" --profile "$PROFILE" --out "$OUT"; then
+    if [[ -n ${BACKUP:-} ]]; then
+      if [[ -e "$OUT" ]]; then mv -- "$OUT" "$BACKUP/failed"; fi
+      mv -- "$BACKUP/candidate" "$OUT"
+    fi
+    fail 'composition échouée ; aucun lancement'
+  fi
+fi
+[[ -f "$OUT/opencode.jsonc" && -f "$OUT/PROJECT.md" && -d "$OUT/agents" && -d "$OUT/skills" && -d "$OUT/policies" ]] || fail 'candidat incomplet'
+[[ $("$OPENCODE" --version) == 'opencode v2.5.1' ]] || fail 'version OpenCode non qualifiée'
+OPENCODE_CONFIG_DIR="$OUT" "$OPENCODE" --standalone

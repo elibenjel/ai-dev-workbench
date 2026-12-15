@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { capture, checkProfile, compose, init, inspect, verifySnapshot } from './snapshot.ts';
+import { composeMethod } from './method.ts';
 import { compareRuntime } from './runtime.ts';
 import { encode, fail, nonempty } from './formats.ts';
 
@@ -12,7 +13,8 @@ node src/cli.ts capture --project <repo> --out <nouvelle-reference> --id <projet
 node src/cli.ts verify --snapshot <reference>
 node src/cli.ts doctor --profile <profile.json>
 node src/cli.ts compose --profile <profile.json> --out <nouveau-candidat-externe>
-node src/cli.ts compare --snapshot <reference> --runtime <agents.json> [--home <dossier>]
+node src/cli.ts compose-method --project <repo> --profile <dossier> --out <nouveau-dossier-externe>
+node src/cli.ts compare --snapshot <reference> --runtime <agents.json> [--home <dossier>] [--engine-version <version>]
 
 La composition conserve la couche projet; elle ne l'active pas.
 Les templates method/ sont séparés de la référence importée.
@@ -20,7 +22,7 @@ Les sorties ne remplacent jamais un dossier existant.
 `;
 const commands: Record<string, string[]> = {
   init: ['project', 'out', 'id'], capture: ['project', 'out', 'id'], verify: ['snapshot'],
-  doctor: ['profile'], compose: ['profile', 'out'], compare: ['snapshot', 'runtime', 'home'],
+  'compose-method': ['project', 'profile', 'out'], doctor: ['profile'], compose: ['profile', 'out'], compare: ['snapshot', 'runtime', 'home', 'engine-version'],
 };
 export async function main(args: string[]): Promise<void> {
   const [major, minor] = process.versions.node.split('.').map(Number);
@@ -48,11 +50,14 @@ export async function main(args: string[]): Promise<void> {
   } else if (command === 'compose') {
     await compose(arg('profile'), arg('out'));
     process.stdout.write(encode({ status: 'STATIC_PARITY_ONLY', directory: arg('out'), nativeQualification: 'NOT_RUN' }));
+  } else if (command === 'compose-method') {
+    await composeMethod(arg('project'), arg('profile'), arg('out'));
+    process.stdout.write(encode({ status: 'METHOD_PREPARED', directory: arg('out'), nativeQualification: 'NOT_RUN' }));
   } else if (command === 'compare') {
     const snapshot = await verifySnapshot(arg('snapshot'));
     const runtime = await readFile(arg('runtime'), 'utf8');
     const home = values.home === undefined ? undefined : arg('home');
-    process.stdout.write(encode(compareRuntime(snapshot, runtime, home)));
+    process.stdout.write(encode(compareRuntime(snapshot, runtime, home, values['engine-version'] === undefined ? undefined : arg('engine-version'))));
   }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

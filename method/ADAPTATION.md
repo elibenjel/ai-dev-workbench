@@ -7,11 +7,11 @@ Ce document décrit les informations nécessaires à la méthode. Il ne définit
 | Sujet | Informations attendues |
 | --- | --- |
 | Identité | Identifiant stable du projet, racine locale vérifiée, base ou révision connue |
-| Sources de référence | Instructions du dépôt, point d'entrée, architecture, spécifications approuvées, état courant et décisions |
+| Sources de référence | Instructions du dépôt, point d'entrée, architecture, spécifications approuvées, décisions et checkpoint si utile (aucun registre d’état obligatoire) |
 | Responsabilités | Rôles actifs, modèles disponibles, propriétaires des sources protégées et des mises à jour d'état |
 | Exécution | Commandes exactes de développement, vérification, génération et formatage, avec rôle habilité et effets |
 | Données | Environnements persistants et jetables, runbooks, cibles et gardes vérifiables ; aucun secret dans le profil |
-| Ressources | Répertoire ou références explicitement autorisés en lecture, index, statut et provenance des documents |
+| Ressources | Répertoire ou références explicitement autorisés en lecture, index si utile, statut et provenance des documents |
 | Artefacts privés | Emplacements et propriétaires du contrat versionné, du checkpoint et des preuves originales |
 | Tests | Niveaux de preuve requis, suites existantes, frontières du harnais, horloges et fuseaux contractuels |
 | Logs | Environnements vérifiés, activation du debug, destinations autorisées, accès, rétention et politique des données incidentes |

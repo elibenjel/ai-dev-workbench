@@ -278,3 +278,33 @@ test('native comparison expands only documented path actions', async t => {
   runtime[0]!.permissions = runtime[0]!.permissions.map(rule => rule.action === 'glob' ? { ...rule, resource: rule.resource.replace('~/', '/home/operator/') } : rule);
   assert.throws(() => compareRuntime(snapshot, encode(runtime), '/home/operator'), /séquence finale/);
 });
+
+test('2.5.1 comparison requires the exact declared postfix and retains its evidence', async t => {
+  const { snapshot, runtime } = await runtimeFixture(t);
+  const postfix = permissions([
+    { action: 'browser', resource: '*', effect: 'deny' },
+    { action: 'skill', resource: 'browser', effect: 'deny' },
+  ], 'postfix');
+  const native = runtime.map(agent => ({ ...agent, permissions: [...agent.permissions, ...postfix] }));
+  const result = compareRuntime(snapshot, encode(native), undefined, '2.5.1');
+  assert.equal(result.status, 'PROJECT_BLOCK_AND_POSTFIX_MATCH');
+  assert.equal(result.nativeQualification, 'INCOMPLETE');
+  assert.deepEqual(result.agents[0]!.observedPostfix, postfix);
+  assert.throws(() => compareRuntime(snapshot, encode(native)), /séquence finale/);
+  assert.throws(() => compareRuntime(snapshot, encode(native), undefined, '2.0.15'), /séquence finale/);
+  assert.throws(() => compareRuntime(snapshot, encode(native), undefined, '2.5.2'), /version/);
+  assert.throws(() => compareRuntime(snapshot, encode(runtime), undefined, '2.5.1'), /séquence finale/);
+  assert.equal(compareRuntime(snapshot, encode(runtime), undefined, '2.0.15').status, 'PROJECT_SUFFIX_MATCH');
+  for (const change of [
+    (rules: typeof postfix) => rules.splice(0, 1),
+    (rules: typeof postfix) => rules.splice(-1, 1),
+    (rules: typeof postfix) => rules.push({ action: '*', resource: '*', effect: 'allow' }),
+    (rules: typeof postfix) => rules.push({ action: 'unknown', resource: '*', effect: 'deny' }),
+    (rules: typeof postfix) => { const last = rules.pop()!; rules.splice(-1, 0, last); },
+    (rules: typeof postfix) => { const first = rules[0]!; rules[0] = rules[1]!; rules[1] = first; },
+  ]) {
+    const changed = structuredClone(native);
+    change(changed[0]!.permissions);
+    assert.throws(() => compareRuntime(snapshot, encode(changed), undefined, '2.5.1'), /séquence finale/);
+  }
+});
