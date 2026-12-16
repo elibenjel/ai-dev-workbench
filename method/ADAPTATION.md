@@ -19,6 +19,21 @@ Ce document décrit les informations nécessaires à la méthode. Il ne définit
 
 Ne pas inventer une cible, un chemin, un modèle, une commande ou une permission manquants. Leur absence bloque uniquement l'action qui en dépend. Un projet sans base de données n'a pas à ajouter une politique PostgreSQL ; un projet avec persistance doit déclarer sa procédure réelle avant toute opération concernée.
 
+## Convention par défaut des artefacts privés
+
+Pour un nouveau projet personnel, utiliser `.opencode/missions/` pour les mandats
+fournis par le porteur et `.opencode/work/` pour les contrats versionnés,
+checkpoints et preuves de travail. Le profil précise les noms et propriétaires
+ainsi que les permissions nécessaires. Les mandats sont en lecture seule pour
+les agents ; les écritures restent limitées aux responsabilités de chaque rôle.
+Exclure les deux dossiers de Git et des exports ordinaires du code. Pour un
+export indépendant de Git, prévoir les exclusions explicites correspondantes.
+Ne pas y placer de secrets ni de configuration active. Les dossiers sont locaux
+au projet, distincts du candidat externe ; un rafraîchissement ne les efface pas.
+Un projet existant peut conserver une autre organisation déclarée dans son profil.
+Aucun déplacement automatique des artefacts historiques ni obligation de créer
+un mandat ou checkpoint pour chaque tâche.
+
 ## Composition et autorité
 
 La configuration exécutable demeure la source des permissions effectives. Une description de commande dans le profil ou le présent document ne l'autorise pas. Conserver l'ordre des règles, les exceptions et les contraintes de rôle tant qu'une modification n'a pas été explicitement qualifiée. Vérifier la configuration réellement chargée avant de revendiquer une équivalence native.

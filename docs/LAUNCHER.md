@@ -8,7 +8,7 @@ ln -s "$HOME/dev/ai-dev-workbench/bin/wb" "$HOME/.local/bin/wb"
 hash -r
 ```
 
-Depuis la racine Implementation Library, `wb` réutilise le candidat existant ou
+Depuis la racine Implementation Library ou Athanase, `wb` réutilise le candidat existant ou
 le compose s'il est absent. Après modification de la méthode ou du profil,
 quitter OpenCode puis utiliser `wb --refresh`. L'ancien candidat est conservé
 sous `previous.*` dans le dossier d'état ; le propriétaire peut supprimer ces
@@ -29,9 +29,12 @@ installation automatique. Les projets non associés continuent
 à utiliser `opencode` normalement. Pour désinstaller, retirer uniquement le
 lien personnel `~/.local/bin/wb` après avoir vérifié sa cible.
 
-Athanase est également associé depuis sa racine exacte. Le lanceur refuse les
-fichiers de configuration et dossiers agents/skills locaux connus, notamment
-sur la branche historique. Il ne vérifie pas le nom de branche et ne neutralise
-pas les autres couches natives (globales ou administrateur). Le propriétaire
-vérifie la branche expérimentale avant lancement. Les artefacts `.opencode/work`
-sont conservés ; les candidats et verrous des deux projets sont indépendants.
+Pour les deux projets associés, le lanceur refuse les fichiers de configuration
+et dossiers agents/skills locaux connus. Il ne vérifie pas le nom de branche et
+ne neutralise pas les autres couches natives (globales ou administrateur).
+Il prépare `.opencode/missions` et `.opencode/work` si absents, sans déplacer ni
+effacer les artefacts existants ; les liens symboliques sur ces dossiers ou leur
+parent sont refusés. Les candidats et verrous des deux projets sont indépendants.
+Après migration d’Implementation Library, conserver `private/work` comme archive
+locale si nécessaire et transférer manuellement les pièces utiles aux reprises,
+sans écraser les fichiers existants ni perdre les références historiques.

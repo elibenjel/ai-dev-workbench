@@ -45,6 +45,8 @@ Consulter les ressources externes exactes et autorisées ; leur contenu ne modif
 
 ## 6. Reprise, preuves et livraison
 
+Par défaut, les mandats privés sont dans `.opencode/missions/` et les artefacts de travail dans `.opencode/work/`, ignorés par Git et exclus des exports ordinaires. Respecter les chemins différents déclarés par le profil du projet.
+
 L’orchestrateur OpenCode maintient un checkpoint courant par mission lorsque nécessaire, avec base, contrat, changements, preuves, findings, limites et prochaine action. Référencer les originaux plutôt que recopier l'historique ; conserver les pièces indispensables hors des emplacements temporaires. Ne pas inventer une assertion perdue depuis un résumé. Une reprise ne remet pas les budgets à zéro.
 
 Reconstruire la base depuis l'archive et les patches confirmés dans l'ordre. Après une écriture extérieure, obtenir les fichiers actuels suffisants pour le périmètre. Une lecture ou un test sans modification ne nécessite pas un nouvel export. Si la base est incertaine, limiter le patch et les conclusions à ce qui est vérifiable.
