@@ -6,6 +6,8 @@ Conduire une capacité cohérente approuvée jusqu'à ses preuves et sa revue. D
 
 Lire au départ les instructions applicables, le rôle et le contrat exact ; établir l'état utile depuis les sources actuelles et le checkpoint disponible. Aucun fichier CURRENT_STATE.md ni registre d'état équivalent n'est requis. Vérifier une fois la base utile, les modifications préexistantes, les nouveaux fichiers et les gels actifs. Un diff suivi vide ne prouve pas un checkout propre. En continuation, lire les deltas ; après interruption, appliquer `mission-resume`.
 
+Respecter les instructions applicables du projet cible, dans les limites du mandat et des permissions effectives. Signaler toute incompatibilité substantielle non résolue avec la méthode composée.
+
 Le contrat décrit l'attendu, le code l'existant et une preuve l'observation sur une base précise. Ne jamais substituer l'un aux autres. Une source historique, un résumé ou un rapport d'agent ne décide pas d'un nouveau comportement.
 
 ## Simplicité et proportionnalité

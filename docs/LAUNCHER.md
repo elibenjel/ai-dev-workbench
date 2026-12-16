@@ -21,10 +21,17 @@ Ne pas rafraîchir pendant une session lancée manuellement avec ce candidat.
 Le verrou `flock` empêche deux invocations concurrentes de `wb`, pas les
 lancements manuels. Le lanceur ne modifie pas les permissions du profil.
 
-L'association est explicite et limitée au pilote. Node 24.24.0 installé par fnm
+L'association est explicite. Node 24.24.0 installé par fnm
 est utilisé uniquement pour la composition ; OpenCode 2.5.1 est lancé depuis
 le projet avec son PATH inchangé et la variable OPENCODE_CONFIG_DIR limitée à
 cette invocation. Les chemins sont ceux de la machine actuelle ; aucune
-installation automatique. Les autres projets, notamment Athanase, continuent
+installation automatique. Les projets non associés continuent
 à utiliser `opencode` normalement. Pour désinstaller, retirer uniquement le
 lien personnel `~/.local/bin/wb` après avoir vérifié sa cible.
+
+Athanase est également associé depuis sa racine exacte. Le lanceur refuse les
+fichiers de configuration et dossiers agents/skills locaux connus, notamment
+sur la branche historique. Il ne vérifie pas le nom de branche et ne neutralise
+pas les autres couches natives (globales ou administrateur). Le propriétaire
+vérifie la branche expérimentale avant lancement. Les artefacts `.opencode/work`
+sont conservés ; les candidats et verrous des deux projets sont indépendants.

@@ -93,3 +93,24 @@ hors projet, selon les permissions effectives ; aucune règle n'est ajoutée par
 le CLI. Les collisions avec les couches locales/globales restent possibles.
 Le CLI ne lance pas OpenCode et ne modifie pas le projet. L'activation se fait
 ultérieurement avec `OPENCODE_CONFIG_DIR` depuis l'environnement du projet.
+
+### Surcharges facultatives de la méthode
+
+Un profil peut contenir `overrides/agents/`, `overrides/skills/` et
+`overrides/policies/`. Chaque fichier remplace intégralement le fichier de même
+chemin relatif dans `method/`, avant la résolution des liens et la génération
+des agents. Exemple : `overrides/agents/reviewer.md` remplace
+`method/agents/reviewer.md`. Les fichiers non surchargés restent hérités.
+
+Réserver ces remplacements aux incompatibilités réelles ; les compléments
+relèvent de `PROJECT.md`. Une surcharge est volontairement indépendante des
+évolutions du fichier générique. Aucun merge ni synchronisation automatique.
+Les chemins inconnus et liens symboliques sont refusés ; ce mécanisme ne crée
+ni nouveau rôle ni nouveau skill. Les frontmatters des agents surchargés
+conservent une description et un mode valides, sans modèle ni permissions :
+ces paramètres restent exclusivement dans `opencode.jsonc` du profil.
+
+Actualiser le candidat avec `wb --refresh`. Les surcharges ne désactivent pas
+les instructions locales du dépôt. Respecter les instructions applicables du
+projet dans les limites du mandat et des permissions effectives ; signaler
+les incompatibilités substantielles non résolues avec la méthode composée.
