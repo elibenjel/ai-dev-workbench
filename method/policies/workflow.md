@@ -10,6 +10,8 @@ Respecter les instructions applicables du projet cible, dans les limites du mand
 
 Le contrat décrit l'attendu, le code l'existant et une preuve l'observation sur une base précise. Ne jamais substituer l'un aux autres. Une source historique, un résumé ou un rapport d'agent ne décide pas d'un nouveau comportement.
 
+Pour une nouvelle capacité, une fondation technique ou une évolution architecturale significative, rechercher les références pertinentes dans la bibliothèque déclarée, si elle existe. Charger `project-resources` avant cette consultation. L'orchestrateur transmet les points d'entrée utiles aux rôles concernés ; chacun consulte ce dont son travail dépend, dans son périmètre autorisé. Ne pas imposer une consultation sans valeur pour le mandat.
+
 ## Simplicité et proportionnalité
 
 Privilégier la solution la plus simple qui satisfait durablement le besoin établi, les contraintes du projet et les garanties requises (KISS).

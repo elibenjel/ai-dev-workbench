@@ -14,6 +14,14 @@ Appliquer le mandat et [les permissions](../../policies/permissions.md). Cette p
 3. Qualifier statut, origine, version/date utile et lien avec le contrat : référence approuvée, brouillon, demande, document historique ou import non qualifié.
 4. Signaler une ressource absente, tronquée ou refusée. Ne pas deviner son contenu ni suivre une URL privée ou un outil alternatif pour contourner l'accès.
 
+## Références d'implémentation
+
+Si une bibliothèque de références est déclarée dans l'adaptation active, consulter son point d'entrée avant de concevoir une nouvelle capacité, une fondation technique ou une évolution architecturale significative. Sélectionner uniquement les références pertinentes ; aucune consultation systématique pour une correction triviale.
+
+Les préférences documentées orientent les choix encore ouverts. Le contrat, la stack approuvée et les conventions adaptées du projet cible priment ; ne pas provoquer de migration opportuniste. Vérifier la provenance, le statut, le niveau de qualification et les limites des exemples. Adapter les éléments dont la réutilisation est autorisée et démontrer les garanties dans la cible, sans dépendance d'exécution, de compilation ou de test envers la bibliothèque ou le Workbench.
+
+Si une référence manque ou est inaccessible, signaler le manque sans contourner les permissions ; poursuivre les travaux qui n'en dépendent pas.
+
 ## Observer avant de conclure
 
 Lire réellement l'image ou le PDF avec une capacité qui le rend observable. Un nom, une dimension ou une métadonnée ne prouve pas son contenu. Préférer un écran ou une variante précise ; pour un export trop grand ou illisible, demander un format ou recadrage utilisable. Ne pas attribuer une observation visuelle à un rôle qui n'a reçu qu'un résumé.
