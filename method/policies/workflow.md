@@ -8,6 +8,8 @@ Lire au départ les instructions applicables, le rôle et le contrat exact ; ét
 
 Respecter les instructions applicables du projet cible, dans les limites du mandat et des permissions effectives. Signaler toute incompatibilité substantielle non résolue avec la méthode composée.
 
+Suivre le contexte hiérarchique lorsqu’il existe : règles transverses, instructions des unités concernées, puis contrats et invariants utiles. Ne pas supposer que l’outil charge automatiquement les instructions locales. Les transmettre aux rôles concernés par référence, sans recopier les documents.
+
 Le contrat décrit l'attendu, le code l'existant et une preuve l'observation sur une base précise. Ne jamais substituer l'un aux autres. Une source historique, un résumé ou un rapport d'agent ne décide pas d'un nouveau comportement.
 
 Pour une nouvelle capacité, une fondation technique ou une évolution architecturale significative, rechercher les références pertinentes dans la bibliothèque déclarée, si elle existe. Charger `project-resources` avant cette consultation. L'orchestrateur transmet les points d'entrée utiles aux rôles concernés ; chacun consulte ce dont son travail dépend, dans son périmètre autorisé. Ne pas imposer une consultation sans valeur pour le mandat.
@@ -23,6 +25,10 @@ Ne pas introduire de fonctionnalité, abstraction, dépendance, infrastructure, 
 Lorsqu'une difficulté technique entraîne une extension significative du périmètre, réexaminer le besoin initial, les garanties réellement nécessaires et la valeur du travail supplémentaire. Envisager une solution plus simple, un report ou l'acceptation explicite d'un compromis avant de développer un mécanisme compensatoire. Soumettre au porteur les arbitrages matériels hors mandat.
 
 Proportionner les investigations, tests, preuves et revues aux risques concrets, à la criticité et à la réversibilité des changements. Réutiliser les preuves valides et arrêter les travaux dont l'apport devient insuffisant, sans omettre les contrôles requis.
+
+Pour une règle objectivement vérifiable, privilégier les contrôles déterministes existants plutôt que des vérifications manuelles répétées. Ajouter un contrôle seulement si son bénéfice durable justifie son coût ; vérifier qu’il détecte réellement la violation visée. Réserver le jugement des agents aux risques, exceptions et décisions qui en ont besoin.
+
+Lorsqu’un arbitrage métier est nécessaire, formuler une question autonome : situation et source, cas concret non résolu, question unique avec options et recommandation motivée, puis conséquence et échéance de la décision. Employer les termes du métier et conserver la réponse dans la source propriétaire si elle doit durer.
 
 Respecter les technologies, conventions et contraintes de l'environnement cible. Éviter les couplages inutiles sans rechercher une portabilité, une extensibilité ou une indépendance technique non demandée.
 

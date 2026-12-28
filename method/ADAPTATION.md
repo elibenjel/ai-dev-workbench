@@ -19,6 +19,10 @@ Ce document décrit les informations nécessaires à la méthode. Il ne définit
 
 Ne pas inventer une cible, un chemin, un modèle, une commande ou une permission manquants. Leur absence bloque uniquement l'action qui en dépend. Un projet sans base de données n'a pas à ajouter une politique PostgreSQL ; un projet avec persistance doit déclarer sa procédure réelle avant toute opération concernée.
 
+Pour un dépôt composé de plusieurs unités, identifier les instructions racine et locales, leurs frontières et, si utile, une carte tâche → sources. Privilégier des points d’entrée courts renvoyant aux sources propriétaires plutôt que répéter les règles. Respecter l’organisation existante ; ne créer de contexte local que si la taille ou les différences entre unités le justifient.
+
+Identifier les contrôles de livraison existants (hooks locaux, CI, plans ou rapports requis, base exacte, responsable et conditions de réutilisation des preuves). Distinguer les protections propres à un outil de celles effectivement actives dans l’environnement choisi. Respecter ces contrôles sans les désactiver ; signaler toute incompatibilité et déterminer la procédure autorisée avant la livraison.
+
 ## Convention par défaut des artefacts privés
 
 Pour un nouveau projet personnel, utiliser `.opencode/missions/` pour les mandats

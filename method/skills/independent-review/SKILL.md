@@ -13,6 +13,8 @@ Vérifier base, diff et nouveaux fichiers utiles. En `FULL`, couvrir le lot appr
 
 Examiner les risques pertinents : comportement et régressions, autorisations, intégrité des données, transactions, évolution des interfaces, erreurs/état, fichiers générés, modifications étrangères et cohérence de la documentation touchée. Vérifier aussi la proportionnalité : duplication évitable d'une règle ou abstraction forcée malgré des droits, transactions ou cycles de vie distincts.
 
+Selon le risque, structurer la revue par axes utiles : sécurité et performances ; conformité au contrat ; qualité, maintenabilité et valeur des tests ; architecture et frontières. Un axe n’impose ni un agent supplémentaire ni une passe distincte. Si le projet exige des axes, rôles ou rapports de livraison particuliers, suivre sa procédure dans les permissions effectives ; ne pas assimiler le verdict du candidat à une qualification d’un commit non examiné.
+
 Charger `test-design` pour les tests affectés, `performance-analysis` pour un coût matériel et `technical-diagnosis` pour l'instrumentation. Les règles de migration du projet, protections des historiques et preuves finales restent applicables ; ne pas inventer une règle de fichier par correction ni une campagne supplémentaire par principe.
 
 Vérifier ce que les preuves établissent réellement. Distinguer exécution personnelle, originaux inspectés et rapports attribués. Réutiliser une preuve encore valide avec sa base et ses limites ; rejouer les seuls contrôles invalidés ou nécessaires à une incertitude concrète, dans les outils autorisés.
