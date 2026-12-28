@@ -8,7 +8,7 @@ ln -s "$HOME/dev/ai-dev-workbench/bin/wb" "$HOME/.local/bin/wb"
 hash -r
 ```
 
-Depuis la racine Implementation Library ou Athanase, `wb` réutilise le candidat existant ou
+Depuis la racine Implementation Library, Athanase ou NIA Santé, `wb` réutilise le candidat existant ou
 le compose s'il est absent. Après modification de la méthode ou du profil,
 quitter OpenCode puis utiliser `wb --refresh`. L'ancien candidat est conservé
 sous `previous.*` dans le dossier d'état ; le propriétaire peut supprimer ces
@@ -29,12 +29,17 @@ installation automatique. Les projets non associés continuent
 à utiliser `opencode` normalement. Pour désinstaller, retirer uniquement le
 lien personnel `~/.local/bin/wb` après avoir vérifié sa cible.
 
-Pour les deux projets associés, le lanceur refuse les fichiers de configuration
+Pour les projets associés, le lanceur refuse les fichiers de configuration
 et dossiers agents/skills locaux connus. Il ne vérifie pas le nom de branche et
 ne neutralise pas les autres couches natives (globales ou administrateur).
 Il prépare `.opencode/missions` et `.opencode/work` si absents, sans déplacer ni
 effacer les artefacts existants ; les liens symboliques sur ces dossiers ou leur
-parent sont refusés. Les candidats et verrous des deux projets sont indépendants.
+parent sont refusés. Les candidats et verrous des projets sont indépendants.
 Après migration d’Implementation Library, conserver `private/work` comme archive
 locale si nécessaire et transférer manuellement les pièces utiles aux reprises,
 sans écraser les fichiers existants ni perdre les références historiques.
+
+NIA Santé conserve son setup `.claude/`, ses hooks Git et son harnais partagé.
+Le lanceur exige les exclusions locales des artefacts privés avant lancement ;
+consulter [la procédure du profil NIA Santé](../adapters/nia-sante/README.md)
+pour les prérequis, la qualification et la revue de livraison distincte.

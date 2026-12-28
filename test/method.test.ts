@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { composeMethod } from '../src/method.ts';
 import { frontmatter } from '../src/formats.ts';
@@ -77,4 +78,28 @@ test('optional overrides replace only matching method files before composition',
   await symlink(path.join(profile, 'PROJECT.md'), agent);
   await assert.rejects(composeMethod(project, profile, path.join(root, 'invalid')), /lien symbolique/);
   assert.deepEqual((await readdir(root)).sort(), ['candidate', 'client', 'profile']);
+});
+
+
+test('NIA profile composes its two overrides and preserves native policies', async t => {
+  const root = await mkdtemp(path.join(tmpdir(), 'wb-nia-profile-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const project = path.join(root, 'client');
+  const out = path.join(root, 'candidate');
+  await mkdir(project);
+  const profile = new URL('../adapters/nia-sante/profile/', import.meta.url);
+  const profilePath = fileURLToPath(profile);
+  const source = JSON.parse(await readFile(new URL('opencode.jsonc', profile), 'utf8'));
+  await composeMethod(project, profilePath, out);
+  const { agents, ...native } = source;
+  assert.deepEqual(JSON.parse(await readFile(path.join(out, 'opencode.jsonc'), 'utf8')), native);
+  assert.deepEqual(await readdir(project), []);
+  assert.equal((await readdir(path.join(out, 'agents'))).length, 8);
+  assert.equal((await readdir(path.join(out, 'skills'))).length, 6);
+  for (const id of ids) {
+    const { metadata, body } = frontmatter(await readFile(path.join(out, 'agents', id + '.md'), 'utf8'), id);
+    assert.deepEqual(metadata.permissions, agents[id].permissions);
+    assert.equal(metadata.model, agents[id].model);
+    assert.equal(body.includes('NIA_DELIVERY'), id === 'workflow' || id === 'reviewer');
+  }
 });

@@ -11,6 +11,7 @@ PROJECT=$(pwd -P)
 case "$PROJECT" in
   "$HOME/dev/implementation-library") ID=implementation-library ;;
   "$HOME/dev/athanase") ID=athanase ;;
+  "$HOME/dev/nia-sante") ID=nia-sante ;;
   *) fail 'lancer depuis la racine d’un projet associé' ;;
 esac
 PROFILE="$WB/adapters/$ID/profile"
@@ -26,6 +27,15 @@ fi
 for local_setup in opencode.json opencode.jsonc .opencode/opencode.json .opencode/opencode.jsonc .opencode/agents .opencode/agent .opencode/skills .opencode/skill; do
     [[ ! -e "$PROJECT/$local_setup" && ! -L "$PROJECT/$local_setup" ]] || fail "setup local concurrent : $local_setup"
 done
+if [[ $ID == nia-sante ]]; then
+  [[ $(git rev-parse --show-toplevel) == "$PROJECT" ]] || fail 'racine Git NIA Santé attendue'
+  [[ -f "$PROJECT/AGENTS.md" && -f "$PROJECT/CLAUDE.md" && -f "$PROJECT/harness.config.mjs" ]] || fail 'instructions ou harnais NIA Santé absents'
+  # Aucun changement du .gitignore partagé ni de la configuration Claude.
+  for artifact in .opencode/missions/wb-probe.md .opencode/work/wb-probe.md; do
+    git check-ignore -q -- "$artifact" || fail "exclusion Git locale requise : $artifact (voir adapters/nia-sante/README.md)"
+  done
+  [[ -z $(git ls-files -- .opencode/missions .opencode/work) ]] || fail 'artefacts privés déjà suivis dans Git'
+fi
 for private_dir in .opencode .opencode/missions .opencode/work; do
   [[ ! -L "$PROJECT/$private_dir" ]] || fail "dossier privé symbolique : $private_dir"
 done
