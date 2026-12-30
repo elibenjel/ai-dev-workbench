@@ -32,6 +32,8 @@ personnalisé sans besoin concret. Le propriétaire conserve commits et activati
 Le porteur accepte explicitement les limites de confinement pour son usage local
 supervisé, y compris avec secrets déchiffrés, sous réserve des refus directs et
 des obligations de confidentialité de l’équipe. Cette décision ne vaut pas
-autorisation de transmettre des secrets ou données de santé, ni approbation
-de la substitution des relecteurs de livraison. Les preuves, conditions et
-limites propres à NIA sont consignées dans [son README d’adaptation](../adapters/nia-sante/README.md).
+autorisation de transmettre des secrets ou données de santé. Le porteur a
+confirmé séparément l’accord de l’équipe pour la substitution des agents
+Claude par les agents OpenCode du profil en livraison. Les preuves, conditions
+et limites propres à NIA, dont la simulation de livraison tier 2, sont
+consignées dans [son README d’adaptation](../adapters/nia-sante/README.md).

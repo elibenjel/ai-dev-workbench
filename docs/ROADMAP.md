@@ -31,7 +31,7 @@ Ne pas factoriser les permissions historiques ni ajouter un schéma exhaustif av
 
 Lanceur `bin/wb` utilisé sur Athanase, Implementation Library et NIA Santé ; voir [usage](LAUNCHER.md). Migration Athanase et simplification des permissions exercées selon les retours du porteur. `bin/wbzip` et son export spécialisé NIA validés localement.
 
-- NIA Santé : qualification fonctionnelle et première mission consultative réelle terminées le 30 décembre 2026, limites résiduelles acceptées pour l’usage local supervisé. Voir [profil et résultats](../adapters/nia-sante/README.md#qualification-et-adoption--30-décembre-2026). Première implémentation et livraison à exercer sur un lot légitime, selon les règles de l’équipe.
+- NIA Santé : qualification fonctionnelle et première mission consultative réelle terminées le 30 décembre 2026, limites résiduelles acceptées pour l’usage local supervisé. Voir [profil et résultats](../adapters/nia-sante/README.md#qualification-et-adoption--30-décembre-2026). Parcours de livraison tier 2 exercé le même jour sur un lot historique : six passes, consolidation et refus natif du rapport bloquant, sans modification de permissions. Première implémentation et livraison réelles à exercer sur un lot légitime selon les règles de l’équipe ; voir les limites de la simulation dans le README d’adaptation.
 - Faire évoluer les profils et la méthode sur les besoins constatés ; aucune nouvelle campagne générale de qualification prévue.
 
 ## Connexion à l'Implementation Library
