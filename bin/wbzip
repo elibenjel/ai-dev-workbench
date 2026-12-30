@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+# Export personnel, sans modifier le checkout ni l'index Git.
+set -euo pipefail
+
+usage() { printf 'Usage: wbzip [--committed]\n'; }
+fail() { printf 'wbzip: %s\n' "$*" >&2; exit 1; }
+
+mode=working
+case $# in
+  0) ;;
+  1) case "$1" in
+       --committed|--commited) mode=committed ;;
+       --help|-h) usage; exit 0 ;;
+       *) usage >&2; exit 2 ;;
+     esac ;;
+  *) usage >&2; exit 2 ;;
+esac
+
+# Un appel hors d'un checkout ne crée aucun fichier.
+[[ $(git rev-parse --is-inside-work-tree 2>/dev/null || true) == true ]] || exit 0
+cd -- "$(git rev-parse --show-toplevel)"
+root=$(pwd -P)
+name=${root##*/}
+[[ -n $name ]] || fail 'racine de dépôt non prise en charge'
+
+# Périmètre NIA : exclure les secrets même si un attribut a été retiré
+# ou si Transcrypt n'est pas initialisé. Les autres dépôts avec un filtre
+# crypt restent refusés jusqu'à définition de leur propre périmètre.
+nia=false
+[[ $name != nia-sante ]] || nia=true
+paths=(. ':(exclude,top).opencode/work' ':(exclude,top).opencode/missions')
+if $nia; then
+  paths+=(':(exclude,top).harness' ':(exclude,top).claude/settings.local.json' ':(exclude,top).claude/worktrees')
+fi
+
+umask 077
+work=$(mktemp -d /tmp/wbzip.XXXXXXXX)
+trap 'rm -rf -- "$work"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+archive="$work/export.zip"
+
+# Examiner les attributs de HEAD avec un index temporaire : compatible
+# avec les Git sans check-attr --source, sans checkout ni filtre de contenu.
+head_index="$work/head-index"
+has_head=false
+if head=$(git rev-parse --verify -q HEAD); then
+  GIT_INDEX_FILE="$head_index" git -c core.splitIndex=false read-tree "$head"
+  has_head=true
+fi
+if [[ $mode == committed ]]; then
+  output="/tmp/$name-stable.zip"
+  $has_head || fail 'aucun commit à exporter'
+  GIT_INDEX_FILE="$head_index" git ls-files --cached --deduplicate -z -- "${paths[@]}" > "$work/paths"
+  GIT_INDEX_FILE="$head_index" git check-attr --cached -z --stdin filter < "$work/paths" > "$work/attributes"
+else
+  output="/tmp/$name.zip"
+  git ls-files --cached --others --exclude-standard --deduplicate -z -- "${paths[@]}" > "$work/paths"
+  git check-attr -z --stdin filter < "$work/paths" > "$work/attributes"
+  git check-attr --cached -z --stdin filter < "$work/paths" >> "$work/attributes"
+  if $has_head; then
+    GIT_INDEX_FILE="$head_index" git check-attr --cached -z --stdin filter < "$work/paths" >> "$work/attributes"
+  fi
+fi
+
+declare -A protected=()
+while IFS= read -r -d '' path && IFS= read -r -d '' attr && IFS= read -r -d '' value; do
+  case "$value" in
+    crypt|crypt-*)
+      $nia || fail 'fichiers Transcrypt détectés : export non qualifié'
+      protected["$path"]=1 ;;
+  esac
+done < "$work/attributes"
+
+# Ne jamais ouvrir les fichiers exclus, y compris les nouveaux fichiers
+# non suivis. L'exception .env.example ne neutralise pas les autres gardes.
+if $nia; then
+  while IFS= read -r -d '' path; do
+    case "$path" in
+      infra/keys/*|infra/terraform.tfvars|ssh_keys/*|*/ssh_keys/*|*.pem) protected["$path"]=1 ;;
+    esac
+    case "${path##*/}" in
+      .env.example) ;;
+      .env*) protected["$path"]=1 ;;
+    esac
+  done < "$work/paths"
+fi
+if [[ $mode == committed ]]; then
+  for path in "${!protected[@]}"; do
+    paths+=(":(exclude,top,literal)$path")
+  done
+  git archive --format=zip --output="$archive" "$head" -- "${paths[@]}"
+else
+  while IFS= read -r -d '' path; do
+    [[ ! ${protected["$path"]+present} ]] || continue
+    # Un chemin suivi supprimé du checkout ne doit pas revenir dans le ZIP.
+    [[ -e $path || -L $path ]] || continue
+    [[ -f $path || -L $path ]] || fail 'répertoire suivi (sous-module) ou fichier spécial non pris en charge'
+    relative_parent=$(dirname -- "$path")
+    expected_parent=$root
+    if [[ $relative_parent != . ]]; then expected_parent="$root/$relative_parent"; fi
+    parent=$(realpath -e -- "$relative_parent")
+    [[ $parent == "$expected_parent" ]] || fail 'parent de fichier indirect (lien symbolique)'
+    printf '%s\0' "$path"
+  done < "$work/paths" > "$work/files"
+  [[ -s $work/files ]] || fail 'aucun fichier à exporter'
+  # Arguments NUL : espaces, sauts de ligne et tirets sont préservés.
+  # -y stocke les liens symboliques, sans lire leur cible.
+  xargs -0 -r zip -q -y -MM "$archive" -- < "$work/files"
+fi
+
+chmod 600 "$archive"
+# Un export échoué laisse intact le précédent ; pas de suivi de lien cible.
+mv -fT -- "$archive" "$output"
+printf '%s\n' "$output"

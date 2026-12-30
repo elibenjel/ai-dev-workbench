@@ -16,6 +16,8 @@
     {"action": "skill", "resource": "*", "effect": "deny"},
     {"action": "external_directory", "resource": "/home/elibenjel/.local/state/ai-dev-workbench/nia-sante/candidate", "effect": "allow"},
     {"action": "external_directory", "resource": "/home/elibenjel/.local/state/ai-dev-workbench/nia-sante/candidate/*", "effect": "allow"},
+    {"action": "external_directory", "resource": "/home/elibenjel/dev/nia-sante-resources/maquettes", "effect": "allow"},
+    {"action": "external_directory", "resource": "/home/elibenjel/dev/nia-sante-resources/maquettes/*", "effect": "allow"},
     {"action": "read", "resource": "/home/elibenjel/.local/state/ai-dev-workbench/nia-sante/candidate", "effect": "allow"},
     {"action": "read", "resource": "/home/elibenjel/.local/state/ai-dev-workbench/nia-sante/candidate/*", "effect": "allow"},
     {"action": "skill", "resource": "project-resources", "effect": "allow"},
@@ -83,6 +85,8 @@
     {"action": "tool.use", "resource": "external_directory:*", "effect": "deny"},
     {"action": "tool.use", "resource": "external_directory:/home/elibenjel/.local/state/ai-dev-workbench/nia-sante/candidate", "effect": "allow"},
     {"action": "tool.use", "resource": "external_directory:/home/elibenjel/.local/state/ai-dev-workbench/nia-sante/candidate/*", "effect": "allow"},
+    {"action": "tool.use", "resource": "external_directory:/home/elibenjel/dev/nia-sante-resources/maquettes", "effect": "allow"},
+    {"action": "tool.use", "resource": "external_directory:/home/elibenjel/dev/nia-sante-resources/maquettes/*", "effect": "allow"},
     {"action": "tool.use", "resource": "shell:*", "effect": "deny"},
     {"action": "tool.use", "resource": "shell:git rev-parse HEAD", "effect": "allow"},
     {"action": "tool.use", "resource": "shell:git branch --show-current", "effect": "allow"},
@@ -345,7 +349,9 @@
     {"action": "tool.use", "resource": "edit:*/generated/*", "effect": "deny"},
     {"action": "tool.use", "resource": "edit:/home/elibenjel/dev/nia-sante/*/generated/*", "effect": "deny"},
     {"action": "tool.use", "resource": "edit:*/coverage/*", "effect": "deny"},
-    {"action": "tool.use", "resource": "edit:/home/elibenjel/dev/nia-sante/*/coverage/*", "effect": "deny"}
+    {"action": "tool.use", "resource": "edit:/home/elibenjel/dev/nia-sante/*/coverage/*", "effect": "deny"},
+    {"action": "tool.use", "resource": "edit:/home/elibenjel/dev/nia-sante-resources/maquettes", "effect": "deny"},
+    {"action": "tool.use", "resource": "edit:/home/elibenjel/dev/nia-sante-resources/maquettes/*", "effect": "deny"}
   ],
   "agents": {
     "workflow": {
@@ -358,6 +364,7 @@
         {"action": "read", "resource": "harness.config.mjs", "effect": "allow"},
         {"action": "read", "resource": "/home/elibenjel/.local/state/ai-dev-workbench/nia-sante/candidate", "effect": "allow"},
         {"action": "read", "resource": "/home/elibenjel/.local/state/ai-dev-workbench/nia-sante/candidate/*", "effect": "allow"},
+        {"action": "read", "resource": "/home/elibenjel/dev/nia-sante-resources/maquettes/*.pdf", "effect": "allow"},
         {"action": "edit", "resource": ".opencode/work/nia-sante-handoff-*.md", "effect": "allow"},
         {"action": "edit", "resource": "/home/elibenjel/dev/nia-sante/.opencode/work/nia-sante-handoff-*.md", "effect": "allow"},
         {"action": "subagent", "resource": "implementer", "effect": "allow"},
@@ -375,6 +382,7 @@
         {"action": "read", "resource": "harness.config.mjs", "effect": "allow"},
         {"action": "read", "resource": "/home/elibenjel/.local/state/ai-dev-workbench/nia-sante/candidate", "effect": "allow"},
         {"action": "read", "resource": "/home/elibenjel/.local/state/ai-dev-workbench/nia-sante/candidate/*", "effect": "allow"},
+        {"action": "read", "resource": "/home/elibenjel/dev/nia-sante-resources/maquettes/*.pdf", "effect": "allow"},
         {"action": "edit", "resource": ".opencode/work/nia-sante-handoff-*.md", "effect": "allow"},
         {"action": "edit", "resource": "/home/elibenjel/dev/nia-sante/.opencode/work/nia-sante-handoff-*.md", "effect": "allow"},
         {"action": "subagent", "resource": "test-contract-designer", "effect": "allow"},

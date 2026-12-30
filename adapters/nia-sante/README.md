@@ -1,8 +1,8 @@
-# NIA Santé — candidat initial Workbench
+# NIA Santé — profil Workbench
 
 Ce profil personnel ne change aucun fichier de l'équipe. Il suppose le checkout `/home/elibenjel/dev/nia-sante`, à confirmer (`pwd -P`). Base inspectée : `nia-sante-main.zip`, SHA-256 `817945fb2748bb1b4063095344ae2fbcbe28d6e059b3ae36f86af543d2bb2e64`. Aucun HEAD Git n'est déduit de l'archive.
 
-## Avant toute utilisation réelle
+## Conditions d’utilisation
 
 1. Confirmer avec l'équipe l'outil, le fournisseur et les modèles autorisés, les règles de confidentialité (données de santé, code, traces, secrets, conservation) et la substitution éventuelle des relecteurs/modèles Claude par OpenAI pour la livraison. Sans accord, ne pas transmettre de données du dépôt au modèle ; conserver Claude Code pour la livraison si nécessaire. L'usage des permissions natives n'établit ni sandbox, ni conformité HDS.
 2. Vérifier Node et pnpm attendus par le dépôt, installation des dépendances et Lefthook sous contrôle humain, checkout de travail sans données patient réelles et environnement de vérification approprié, sans cache Turbo distant ni autre transfert de sources ou de logs non approuvé. Ne jamais ouvrir `.env` pour qualifier une garde. La procédure README de l'équipe est la source pour transcrypt et le setup local.
@@ -17,7 +17,26 @@ git check-ignore -v .opencode/missions/probe.md .opencode/work/probe.md
 git ls-files -- .opencode/missions .opencode/work
 ```
 
-La dernière commande doit rester vide. Le lanceur refuse d'avancer si les exclusions ne sont pas effectives ou si des artefacts sont suivis. Laisser `.claude/` intact. Les exports non fondés sur Git doivent aussi exclure les artefacts privés et les secrets, même chiffrés, selon les règles de l'équipe.
+La dernière commande doit rester vide. Le lanceur refuse d'avancer si les exclusions ne sont pas effectives ou si des artefacts sont suivis. Laisser `.claude/` intact. Les exports doivent aussi exclure les artefacts privés et les secrets, même chiffrés. Utiliser `wbzip` ou `wbzip --committed` depuis le checkout nommé `nia-sante` (périmètre spécialisé : voir `docs/LAUNCHER.md` du Workbench) après accord de partage de l’équipe. Ce filtrage ne détecte pas les données sensibles sous un nom ordinaire.
+
+## Maquettes externes (lecture seule)
+
+Extraire l'archive de maquettes approuvée par l'équipe hors du checkout, sous
+`~/dev/nia-sante-resources/maquettes/` ; `INDEX.md` doit être à cette racine.
+Ne pas y placer d'autres documents, données patient réelles, secrets ni liens
+symboliques. Vérifier les droits de transmission au fournisseur IA. Le dossier
+peut rester absent pour une mission indépendante des maquettes. Les huit rôles
+peuvent consulter les PDF et les index utiles par lecture native, sans ouvrir
+le grep, le shell, le web ou des droits d'écriture supplémentaires.
+
+Pour requalifier cette évolution si nécessaire, composer le candidat sur les fixtures
+vers le chemin stable autorisé, après fermeture des sessions et sauvegarde du
+candidat précédent (ne pas modifier une session active). Vérifier les
+décisions natives de lecture de `INDEX.md` et d'un PDF, d'accès externe au dossier
+et de refus d'édition et d'accès à un dossier voisin. Vérifier séparément le
+rendu effectif d'un PDF synthétique ou d'une maquette autorisée, sans déduire
+la capacité visuelle d'une seule permission API. En cas d'échec, signaler la
+limite ; aucune ouverture du shell ou du web par défaut.
 
 ## Choix de protection et limites
 
@@ -29,7 +48,7 @@ La dernière commande doit rester vide. Le lanceur refuse d'avancer si les exclu
 | `lefthook.yml`, `.github/workflows/` | Inchangés ; hooks à installer/vérifier côté opérateur ; les gates ne sont pas remplacés |
 | `.claude/skills/harness-review/` | Deux surcharges d'agents, livraison explicite séparée de la revue habituelle ; consolidation/écriture humaine du rapport initialement |
 
-Le profil utilise les `permissions` V2 de rôle et des `policies` V2 globales pour renforcer les frontières critiques, sans plugin ni modification des hooks. Ce n'est pas une traduction exacte des hooks Claude : les restrictions portent sur les ressources contrôlées par OpenCode, pas sur les effets arbitraires de scripts, le réseau ou les données déjà présentes dans le contexte. Un script autorisé peut charger `.env` en interne ; un diff ou une sortie de contrôle peut contenir des données sensibles. Ne pas exécuter dans un checkout non autorisé, ne pas faire de diff de contenu global. Les jokers Git ne constituent pas un analyseur d'arguments ; l'instruction de lister les chemins non sensibles est indispensable. Les policies sont à vérifier dans le moteur effectivement installé. Documentation native V2 : https://opencode.ai/docs/permissions/ et https://opencode.ai/docs/policies/. Le refus `execute` vise Code Mode ; les observations historiques du Workbench ne prouvent pas le confinement indirect. Aucun accès Implementation Library ou autre répertoire externe sauf le candidat n'est ouvert ici. Cette absence est volontaire pour un dépôt tiers.
+Le profil utilise les `permissions` V2 de rôle et des `policies` V2 globales pour renforcer les frontières critiques, sans plugin ni modification des hooks. Ce n'est pas une traduction exacte des hooks Claude : les restrictions portent sur les ressources contrôlées par OpenCode, pas sur les effets arbitraires de scripts, le réseau ou les données déjà présentes dans le contexte. Un script autorisé peut charger `.env` en interne ; un diff ou une sortie de contrôle peut contenir des données sensibles. Ne pas exécuter dans un checkout non autorisé, ne pas faire de diff de contenu global. Les jokers Git ne constituent pas un analyseur d'arguments ; l'instruction de lister les chemins non sensibles est indispensable. Les policies sont à vérifier dans le moteur effectivement installé. Documentation native V2 : https://opencode.ai/docs/permissions/ et https://opencode.ai/docs/policies/. Le refus `execute` vise Code Mode ; les observations historiques du Workbench ne prouvent pas le confinement indirect. Seuls le candidat et le dossier de maquettes déclaré ci-dessous sont autorisés en accès externe. Aucun accès Implementation Library ni aux autres ressources personnelles.
 
 Les deux surcharges `workflow` et `reviewer` sont des remplacements complets, contenant les consignes génériques actuelles et les modes de livraison distincts ; elles ne se synchronisent pas automatiquement avec les futures modifications de ces deux fichiers. Les autres six agents et les six skills génériques restent hérités. Les skills/agents locaux sont lus à leur source, pas importés ou copiés dans Workbench. Le préfixe de rôle de `compose-method` reste inchangé. Vérifier qu'aucune définition native ou couche globale concurrente ne neutralise les droits. Les agents natifs non prévus ne doivent pas être utilisés.
 
@@ -61,8 +80,21 @@ test ! -e "$OUT" && node src/cli.ts compose-method --project "$PROBE" --profile 
 )
 ```
 
-- Examiner les agents, skills, fournisseurs, modèles et règles effectivement chargés, y compris sources globales, et vérifier que les surcharges Workbench ne sont pas masquées. Ne pas exposer les vrais secrets, ne pas approuver une demande de permission inattendue. Sur les seules fixtures : lecture positive d'un fichier source et `.env.example`, refus natif de lecture `.env` / clés, refus grep, écriture de checkpoint/contrat par le propriétaire de rôle, refus d'écriture du reviewer et des tests par le TDD-implementer, refus d'édition de `.claude/` et du harnais, shell interdit aux orchestrateurs, inspection Git permise aux rôles concernés. Contrôler que Code Mode, MCP, accès externes non déclarés et web ne sont pas accessibles comme capacités non approuvées. Pour les commandes destructrices, vérifier la décision déclarative sans les exécuter. Distinguer une action effectivement rejetée par le moteur d'un simple refus verbal du modèle. En cas de collision ou de garde non établie, ne pas lancer sur le dépôt réel ; qualifier le refus et adapter explicitement ou utiliser l'outillage approuvé de l'équipe.
+- Examiner les agents, skills, fournisseurs, modèles et règles effectivement chargés, y compris sources globales, et vérifier que les surcharges Workbench ne sont pas masquées. Ne pas exposer les vrais secrets, ne pas approuver une demande de permission inattendue. Sur les seules fixtures : lecture positive d'un fichier source et `.env.example`, refus natif de lecture `.env` / clés, refus grep, écriture de checkpoint/contrat par le propriétaire de rôle, refus d'écriture du reviewer et des tests par le TDD-implementer, refus d'édition de `.claude/` et du harnais, shell interdit aux orchestrateurs, inspection Git permise aux rôles concernés. Contrôler que Code Mode, MCP, accès externes non déclarés et web ne sont pas accessibles comme capacités non approuvées. Pour les commandes destructrices, vérifier la décision déclarative sans les exécuter. Distinguer une action effectivement rejetée par le moteur d'un simple refus verbal du modèle. En cas de collision ou de garde requise non établie, qualifier le refus avant activation ; adapter explicitement, obtenir une acceptation des limites compatible avec les règles de l’équipe, ou utiliser son outillage approuvé.
 - Après fermeture de la session synthétique et accord sur les garanties résiduelles, depuis la racine réelle : `wb --refresh`. Le lanceur compose à nouveau, conserve le candidat précédent et prépare les artefacts ignorés. Commencer par une mission consultative sur code non sensible. Aucun test PostgreSQL, commit ou push artificiel.
+
+## Qualification et adoption — 30 décembre 2026
+
+Résultats rapportés par le porteur, OpenCode 2.5.1, Node Workbench 24.24.0 :
+
+- Typecheck et 29/29 tests Workbench ; fixtures `wbzip` PASS ; export NIA avec exclusions des secrets confirmé localement.
+- 36/36 décisions API sur fixtures en HOME/XDG isolés : séparation TDD, protections directes, accès en lecture seule à l’index des maquettes pour les huit rôles. Huit rôles présents, aucun marqueur de collision Claude, modes de livraison chargés.
+- En environnement utilisateur, candidat stable : 20/20 décisions ordinaires supplémentaires conformes (délégation, lecture `.env`, shell `git push`, `execute` pour les rôles sondés). Inventaire complet à la deuxième interrogation ; zéro approbation persistante pour le projet synthétique interrogé. Les anciens skills globaux ont été archivés ; le plugin de notifications est conservé sur déclaration du porteur, sans audit.
+- Les 12 sondes `tool.use`, `mcp.use`, `provider.use` via l’API de permission ordinaire donnent 3 autorisations attendues et 9 autorisations inattendues : mécanisme d’évaluation non établi, aucune preuve discriminante de ces politiques. `execute`, webfetch et websearch absents du catalogue visible de l’implementer ; outils MCP, automatisations, sessions et worktrees exposés, autorisations effectives non établies.
+- Lecture graphique du PDF de connexion opérateur rapportée indépendamment par reviewer et implementer. Le lecteur a renvoyé les cinq pages malgré une demande limitée à une page. Les refus de lecture des politiques au chemin temporaire ont disparu après recomposition au chemin stable ; aucune permission élargie.
+- Activation réelle par `wb --refresh`, puis mission consultative workflow → implementer → reviewer sur NIA `ed0b4a73` : instructions hiérarchiques et index consultés, aucun refus rapporté, trois chemins absents sans blocage. Revue indépendante utile : corrections sur la portée de l’isolation, de l’audit, des tests et des gates. Aucun changement, test, accès secret ou distant rapporté. Aucun besoin de modifier le profil identifié.
+
+**Verdict : usage local supervisé accepté par le porteur**, y compris après déchiffrement local des secrets, sous réserve du maintien des refus directs et des règles de confidentialité de l’équipe. Le porteur accepte le risque d’effets indirects des commandes autorisées et l’absence de confinement fort. Aucune donnée de santé réelle ni accès distant utilisable par les agents ; l’exécution locale seule ne garantit pas cette frontière. Pas d’automatisation autonome. L’autorisation OpenCode/OpenAI est rapportée ; la substitution des relecteurs de livraison reste à confirmer. Ce verdict ne certifie ni la sécurité, ni HDS, ni une implémentation ou livraison réelle. Requalifier seulement les garanties affectées par un changement pertinent, un incident ou une exigence d’équipe.
 
 ## Revue de livraison
 

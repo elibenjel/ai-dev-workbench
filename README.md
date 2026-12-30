@@ -75,6 +75,10 @@ profil actif : composition et consultation externe observées par le propriétai
 La qualification de sécurité reste incomplète selon [la décision d'acceptation](docs/QUALIFICATION-ACCEPTANCE.md).
 Athanase conserve son lancement historique.
 
+Le lanceur indépendant `bin/wbzip` centralise les exports Git personnels vers
+`/tmp` (état courant ou `HEAD`), avec exclusion des artefacts privés. Voir
+[installation, usage et limites](docs/LAUNCHER.md#export-zip-personnel).
+
 ## Suite de lecture
 
 - [START_HERE](START_HERE.md) pour travailler sur le Workbench.

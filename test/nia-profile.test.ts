@@ -7,6 +7,7 @@ type Profile = { permissions: Rule[]; policies: Rule[]; agents: Record<string, {
 const profile: Profile = JSON.parse(readFileSync(new URL('../adapters/nia-sante/profile/opencode.jsonc', import.meta.url), 'utf8'));
 const root = '/home/elibenjel/dev/nia-sante';
 const candidate = '/home/elibenjel/.local/state/ai-dev-workbench/nia-sante/candidate';
+const mockups = '/home/elibenjel/dev/nia-sante-resources/maquettes';
 
 // Model the documented whole-string wildcards/last match only. This is not a native OpenCode test.
 function matches(pattern: string, value: string): boolean {
@@ -53,6 +54,31 @@ test('NIA static protected paths and external resources for all eight roles', ()
   assert.equal(decision('reviewer', 'read', 'apps/pwa/.env.example'), 'allow');
   assert.equal(last(profile.policies, 'mcp.use', 'github'), 'deny');
   assert.equal(last(profile.policies, 'provider.use', 'anthropic'), 'deny');
+});
+
+test('NIA mockups: narrow external scope and read-only access for every role', () => {
+  for (const role of Object.keys(profile.agents)) {
+    for (const path of [mockups, `${mockups}/INDEX.md`, `${mockups}/01-administrateur/patient.pdf`]) {
+      assert.equal(decision(role, 'external_directory', path), 'allow');
+      assert.equal(last(profile.policies, 'tool.use', `external_directory:${path}`), 'allow');
+      assert.equal(decision(role, 'edit', path), 'deny');
+      assert.equal(last(profile.policies, 'tool.use', `edit:${path}`), 'deny');
+    }
+    for (const path of [`${mockups}/INDEX.md`, `${mockups}/01-administrateur/patient.pdf`]) {
+      assert.equal(decision(role, 'read', path), 'allow');
+    }
+    for (const path of [mockups + '-other/file.pdf', '/home/elibenjel/dev/nia-sante-resources/notes.pdf', '/home/elibenjel/dev/athanase-resources/INDEX.md']) {
+      assert.equal(decision(role, 'external_directory', path), 'deny');
+    }
+    assert.equal(decision(role, 'read', `${mockups}/.env`), 'deny');
+    assert.equal(decision(role, 'grep', 'patient'), 'deny');
+    assert.equal(decision(role, 'shell', `cat ${mockups}/INDEX.md`), 'deny');
+    assert.equal(decision(role, 'execute', '*'), 'deny');
+  }
+  for (const role of ['workflow', 'tdd-workflow']) {
+    assert.equal(decision(role, 'read', `${root}/apps/api/src/probe.ts`), 'deny');
+    assert.equal(decision(role, 'glob', '*'), 'deny');
+  }
 });
 
 test('NIA static role ownership and representative useful commands', () => {

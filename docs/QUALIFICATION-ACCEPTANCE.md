@@ -26,3 +26,12 @@ de ces limites, non par certification de sécurité.
 Pas de modification des droits actifs, de simplification des permissions
 Athanase ni de migration vers le Workbench dans ce lot. Pas de confinement
 personnalisé sans besoin concret. Le propriétaire conserve commits et activation.
+
+## Application à NIA Santé — 30 décembre 2026
+
+Le porteur accepte explicitement les limites de confinement pour son usage local
+supervisé, y compris avec secrets déchiffrés, sous réserve des refus directs et
+des obligations de confidentialité de l’équipe. Cette décision ne vaut pas
+autorisation de transmettre des secrets ou données de santé, ni approbation
+de la substitution des relecteurs de livraison. Les preuves, conditions et
+limites propres à NIA sont consignées dans [son README d’adaptation](../adapters/nia-sante/README.md).
